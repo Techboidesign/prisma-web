@@ -54,7 +54,10 @@
 .look-art, .card__shot { display: none; }
 /* The current design borrows the scan bars of Grain for the prism in its header */
 :root:not([data-look]) .hero--home .field--prism { mask-image: linear-gradient(#000 50%, transparent 62%), repeating-linear-gradient(90deg, #000 0 2px, transparent 2px 4px); mask-composite: intersect; }
-:root:not([data-look], [data-theme="light"]) .hero--home .field--prism { opacity: 1; filter: brightness(1.4); }
+:root:not([data-look], [data-theme="light"]) .hero--home .field--prism { opacity: 0.72; filter: brightness(1.4); }
+:root[data-theme="light"]:not([data-look]) .hero--home .field--prism { opacity: 0.33; }
+/* Only Grain shows the title over Studio and CLI. Elsewhere it is there for screen readers */
+:root:not([data-look="grain"]) .home-tools .section__head { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 
 /* What every direction shares */
 [data-look] {
@@ -160,11 +163,13 @@
 }
 
 /* ---------- 4. Grain: an editorial page. Quiet type set left and right, on surfaces that feel printed ---------- */
-/* The textures: noise, bars that widen until they touch, the scan bars of the prism, fine rules and hatching. The first three are masks, so any token can colour them */
+/* The textures: noise, bars that fade in until the gaps close too, the scan bars of the prism, fine rules and hatching. The first three are masks, so any token can colour them */
 [data-look="grain"] {
   --noise: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 5 -2.2'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E");
-  --bars: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='6' height='180'%3E%3Cpath d='M3 0L6.1 172V180H-.1V172z'/%3E%3C/svg%3E");
+  --bars: linear-gradient(transparent 30%, rgb(0 0 0 / 0.35) 60%, #000 97%), repeating-linear-gradient(90deg, #000 0 3px, transparent 3px 6px), linear-gradient(transparent, #000 75%);
   --scan: repeating-linear-gradient(90deg, #000 0 2px, transparent 2px 4px);
+  --fade: clamp(--spacing(56), 28vw, --spacing(100)); /* how long a surface takes to run out in bars */
+  --foot: #083f39;
   --rules: repeating-linear-gradient(90deg, var(--color-stroke-neutral) 0 1px, transparent 1px --spacing(5));
   --hatch: repeating-linear-gradient(135deg, var(--color-stroke-neutral) 0 1px, transparent 1px --spacing(2));
   --font-sans: "Inter", system-ui, sans-serif;
@@ -183,7 +188,7 @@
 
   /* The head of a section: its topic on the left, title and text as one statement on the right */
   & .section__head { display: block; justify-items: normal; margin-block-end: --spacing(10); text-align: start; font-size: var(--text-title); line-height: var(--lead-title); }
-  & .section__head[data-topic]::before { content: attr(data-topic); display: block; margin-block-end: --spacing(5); font-family: var(--font-mono); font-size: var(--text-xs); letter-spacing: 0; line-height: 1.5; color: var(--color-accent); }
+  & .section__head[data-topic]::before { content: attr(data-topic); display: block; width: fit-content; margin-block-end: --spacing(5); padding-inline: 0.5em; background-color: var(--color-accent); color: var(--color-accent-reverse); font-family: var(--font-mono); font-size: var(--text-xs); letter-spacing: 0.04em; line-height: 1.7; text-transform: uppercase; }
   & .section__head :is(.title, .copy) { display: inline; font-family: var(--font-display); font-size: 1em; font-weight: var(--w); font-stretch: 100%; letter-spacing: var(--track); line-height: var(--lead-title); }
   & .section__head .title:has(+ .copy)::after { content: ". "; }
   & .section__head .copy { max-width: none; color: var(--color-foreground-neutral-weaker); }
@@ -213,10 +218,11 @@
     position: relative; isolation: isolate; background-color: var(--color-background-default); color: var(--color-foreground-neutral);
   }
   & .home-steps::before { content: ""; position: absolute; inset: 0; z-index: -1; background-color: var(--color-accent); mask: var(--noise), radial-gradient(60% 70% at 100% 0, rgb(0 0 0 / 0.5), transparent); mask-composite: intersect; pointer-events: none; }
-  /* The paper runs out in bars, into the colour of the page below */
-  & .home-steps { padding-block-end: calc(var(--spacing-section) + 180px); }
-  & .home-steps::after { content: ""; position: absolute; inset: auto 0 -1px; z-index: -1; height: 180px; background-color: var(--color-gray-950); mask: var(--bars) 50% 100% repeat-x; pointer-events: none; }
-  & :is(.home-steps, .home-voices) .section__head { text-wrap: balance; }
+  /* A pale band starts with a clean edge and runs out in bars, into the colour of the page below */
+  & :is(.home-steps, .home-voices) { padding-block-end: calc(var(--spacing-section) / 2 + var(--fade)); }
+  & :is(.home-steps, .home-voices)::after { content: ""; position: absolute; inset: auto 0 -1px; z-index: -1; height: var(--fade); background-color: var(--color-gray-950); mask: var(--bars); mask-composite: add, intersect; pointer-events: none; }
+  & .home-voices .section__head { text-wrap: balance; }
+  & .home-steps .title br { display: inline; }
   & .home-steps .cards { row-gap: --spacing(10); }
   /* A large number, the picture, and the words together at the bottom */
   & .home-steps .cards { counter-reset: step; }
@@ -226,8 +232,9 @@
   & .card--step .scene { margin-block: --spacing(3) --spacing(2); padding-block: --spacing(4); background-color: var(--color-background-neutral-weaker); }
   & .card--step .card__head { margin-block-start: auto; }
   & .card--step .inline-code { line-height: 1; }
+  & .card--step .small { max-width: --spacing(75); } /* three lines in every step, so the titles share one line too */
 
-  &[data-theme="light"] .home-steps::after { background-color: #fff; }
+  &[data-theme="light"] :is(.home-steps, .home-voices)::after { background-color: #fff; }
 
   /* Studio, CLI and what developers say */
   & .home-tools { padding-block-start: var(--spacing-section); }
@@ -238,20 +245,24 @@
   & .card__shot { display: block; height: --spacing(60); margin-block-start: --spacing(4); margin-inline-end: --spacing(-6); }
   & .card__shot .frame { height: calc(100% + 1px); border-inline-end: 0; background-color: var(--color-background-default-deep); }
   & .card__shot .studio { min-width: --spacing(104); } /* cut off by the frame instead of squeezed */
+  & .card__shot .studio__row { column-gap: --spacing(2); }
 
   & .home-voices .eyebrow { display: inline; font-family: var(--font-display); font-size: 1em; font-weight: var(--w); letter-spacing: var(--track); line-height: var(--lead-title); }
   & .home-voices .person__company { color: inherit; }
   & .quote { border: 0; background-color: var(--color-background-neutral-weaker); }
 
-  /* The end of the page: words left, buttons right, on bars in the accent colour */
+  /* The end of the page: words left, buttons right, and green bars that grow until they are the footer */
   & .closing { grid-template-rows: auto auto auto; justify-items: start; min-height: --spacing(140); text-align: start; overflow: clip; }
   & .closing .field { display: none; }
-  & .closing::before { inset: auto 0 0; z-index: -1; height: 180px; background: var(--dots, var(--color-accent-stroke)); mask: var(--bars) 50% --spacing(12) repeat-x; }
+  & .closing { padding-block-end: calc(var(--spacing-section) / 2 + var(--fade)); }
+  & .closing::before { inset: auto 0 -1px; z-index: -1; height: var(--fade); background: var(--foot); mask: var(--bars); mask-composite: add, intersect; }
+  & .site-footer { --color-background-default: var(--foot); --color-stroke-neutral: color-mix(in srgb, var(--color-accent) 28%, var(--foot)); --color-foreground-neutral-weak: color-mix(in srgb, var(--color-foreground-neutral) 78%, var(--foot)); --color-foreground-neutral-weaker: color-mix(in srgb, var(--color-foreground-neutral) 68%, var(--foot)); background-color: var(--foot); }
+  & .site-footer__social-link { background-color: transparent; }
   & .closing .title { max-width: 12ch; font-size: var(--text-display); line-height: var(--lead-display); }
   & .closing .button-row { justify-content: start; }
 }
 [data-look="grain"][data-theme="light"] .hero--home .field--prism { filter: invert(1) hue-rotate(180deg); }
-[data-look="grain"][data-theme="light"] { --dots: #a9cfc3; }
+[data-look="grain"][data-theme="light"] { --foot: #cfe3db; }
 
 /* ---------- Wider screens ---------- */
 @media (width >= theme(--breakpoint-lg)) {
@@ -269,6 +280,10 @@
     & .stack__node { display: grid; grid-template-columns: subgrid; grid-column: 1 / -1; align-items: center; }
     & .stack__joint { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: --spacing(16); }
     & .card__shot { margin-inline-start: 18%; }
+    /* The second line starts where the second step starts */
+    & .home-steps .title__rest { display: inline-block; margin-inline-start: calc((100% + var(--gap)) / 9); }
+    & .home-tools .card:nth-child(2) { margin-block: --spacing(24) --spacing(-24); }
+    & .home-tools { padding-block-end: calc(var(--spacing-section) + --spacing(24)); }
     & .closing :is(.copy, .button-row, .note) { grid-column: 9 / -1; }
   }
   [data-look="blueprint"] .hero--home .subtitle { max-width: --spacing(120); }

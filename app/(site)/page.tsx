@@ -105,15 +105,17 @@ function ThreeSteps() {
   const title = (
     <h2 className="title" data-live="">
       Ship your TypeScript app <br />
-      to production in <span className="mark">three&nbsp;steps</span>
+      <span className="title__rest">
+        to production in <span className="mark">three&nbsp;steps</span>
+      </span>
     </h2>
   );
   return (
     <Section center className="home-steps" topic="How it works" head={title}>
       <div className="cards">
         <StepCard icon="pencil-simple-line" title="Define" art={<DefineScene />}>
-          Write your data model once in <Code>contract.prisma</Code>, or let your agent write it. The ORM, the
-          migrations and the data layer all follow from it.
+          Write your data model once in <Code>contract.prisma</Code>, or let your agent do it. ORM, migrations and data
+          layer follow.
         </StepCard>
         <StepCard icon="rocket-launch" title="Deploy" art={<DeployScene />}>
           Add Prisma Postgres and Compute when you are ready to ship. App and database go live together, in one project
@@ -136,7 +138,16 @@ export default function Home() {
       <CompanyRoll />
       <HomeStack />
       <ThreeSteps />
-      <Section className="section--flush home-tools" label="Working across the stack">
+      <Section
+        className="section--flush home-tools"
+        topic="Tools"
+        head={
+          <>
+            <h2 className="title">Tools for you and your agent</h2>
+            <p className="copy">Browse your data by hand, or run everything from code.</p>
+          </>
+        }
+      >
         <CardGrid className="cards--two">
           <Card
             icon="table"
