@@ -1,5 +1,6 @@
 import { ComputeMachine } from "@/components/illustrations/compute-machine";
 import { DatabaseTrio } from "@/components/illustrations/postgres";
+import { Duel } from "@/components/sections/duel";
 import { StackJoint, StackProduct } from "@/components/sections/stack";
 import { LogoWall } from "@/components/ui/logo-wall";
 import { Section } from "@/components/ui/section";
@@ -8,7 +9,9 @@ export function HomeStack() {
   return (
     <Section
       id="stack"
+      className="home-stack"
       center
+      topic="The stack"
       head={
         <>
           <h2 className="title">The TypeScript stack, integrated by design</h2>
@@ -81,6 +84,12 @@ export function HomeStack() {
           <ComputeMachine />
           <button className="machine__press" type="button" aria-label="Close the machine and open it again" />
         </StackProduct>
+        <StackJoint
+          file="npx prisma deploy"
+          icon="terminal-window"
+          text="One command to run, not two vendors to wire"
+        />
+        <Duel className="reveal" />
       </div>
     </Section>
   );

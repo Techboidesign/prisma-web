@@ -10,15 +10,21 @@ type SectionProps = {
   /** Title and text above the content. */
   head?: ReactNode;
   center?: boolean;
+  /** A word or two on what the section is about. Only the Grain style shows it, next to the title. */
+  topic?: string;
   /** A heading only for screen readers, when nothing visible names the section. */
   label?: string;
 };
 
-export function Section({ children, id, className, head, center, label }: SectionProps) {
+export function Section({ children, id, className, head, center, topic, label }: SectionProps) {
   return (
     <section className={cx("section", className)} id={id}>
       {label && <h2 className="visually-hidden">{label}</h2>}
-      {head && <header className={cx("section__head", center && "section__head--center", "reveal")}>{head}</header>}
+      {head && (
+        <header className={cx("section__head", center && "section__head--center", "reveal")} data-topic={topic}>
+          {head}
+        </header>
+      )}
       {children}
     </section>
   );
