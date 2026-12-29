@@ -2,7 +2,7 @@
 .is-off { opacity: 0.45; cursor: not-allowed; } /* pages that are not designed yet: visible, faded, not clickable */
 .text-center { text-align: center; }
 
-/* Reveal: scripts/reveal.js only hides blocks that start below the fold */
+/* Reveal: components/effects/page-effects.tsx only hides blocks that start below the fold */
 @media (prefers-reduced-motion: no-preference) {
   .reveal.is-waiting { opacity: 0; translate: 0 var(--rise); }
   .reveal.is-waiting.is-in {
@@ -12,7 +12,7 @@
   }
 }
 
-/* Live: intros wait and loops rest until the block is on screen (scripts/live.js) */
+/* Live: intros wait and loops rest until the block is on screen (components/effects/page-effects.tsx) */
 .js [data-live] { --intro: paused; --loop: paused; }
 .js [data-live].is-seen { --intro: running; }
 .js [data-live].is-live { --loop: running; }

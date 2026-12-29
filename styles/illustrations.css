@@ -1,5 +1,5 @@
 /* Illustrations. The base rule is the finished picture. Intros and loops only exist inside
-   no-preference, and wait for .is-seen / .is-live from scripts/live.js through --intro and --loop.
+   no-preference, and wait for .is-seen / .is-live from page-effects.tsx through --intro and --loop.
    Every stroke is 1px at any size (non-scaling-stroke). */
 .illo { width: 100%; height: auto; overflow: visible; font-family: var(--font-mono); }
 .illo path, .illo ellipse, .illo circle, .illo rect, .illo line { vector-effect: non-scaling-stroke; }

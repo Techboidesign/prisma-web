@@ -111,7 +111,7 @@
   --loop-caret: 1.1s;
   --loop-float: 6s;
   --loop-marquee: 60s;
-  /* play states, switched by scripts/live.js and the pause button */
+  /* play states, switched by components/effects/page-effects.tsx and the pause button */
   --intro: running;
   --loop: running;
 }

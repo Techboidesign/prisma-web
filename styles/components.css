@@ -169,7 +169,7 @@
 .hero__actions { margin-block-start: --spacing(2); }
 .hero--glow { background: radial-gradient(90% 70% at 50% 0, color-mix(in srgb, var(--color-accent-surface) 85%, transparent), transparent 100%); }
 
-/* Field: animated canvas behind a block (scripts/field.js). The mask fades every edge into the page */
+/* Field: animated canvas behind a block (lib/canvas/field.ts). The mask fades every edge into the page */
 .section > .field, .section > .hero__globe { grid-area: auto; } /* out of the page columns, so it reaches both edges of the screen */
 .field { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; max-width: none; mask-image: linear-gradient(#000 55%, transparent); }
 .field--prism { opacity: 0.5; mix-blend-mode: screen; mask-image: linear-gradient(#000 70%, transparent); }
@@ -294,13 +294,13 @@
 .person__role { color: var(--color-foreground-neutral-weak); font-size: var(--text-xs); line-height: 1.4; }
 .person__company { color: var(--color-accent); }
 
-/* Video: the poster is a link to YouTube, scripts/video.js swaps in the player */
+/* Video: the poster is a link to YouTube, components/ui/video.tsx swaps in the player */
 .video { position: relative; display: block; width: 100%; aspect-ratio: 16 / 9; border: var(--line) solid var(--color-stroke-neutral); border-radius: var(--radius-xl); overflow: clip; background-color: var(--color-background-neutral-weak); }
 .video__poster, .video__frame { width: 100%; height: 100%; border: 0; object-fit: cover; }
 .video__play { position: absolute; inset: 0; display: grid; place-items: center; margin: auto; width: --spacing(18); height: --spacing(18); border-radius: 50%; background-color: var(--color-accent); color: var(--color-accent-reverse); transition: scale var(--duration-base) var(--ease-out); }
 .video__play svg { width: --spacing(8); height: --spacing(8); }
 
-/* Clip: plays without sound while it is on screen, with its own stop and sound buttons (scripts/clip.js) */
+/* Clip: plays without sound while it is on screen, with its own stop and sound buttons (components/ui/video.tsx) */
 .clip { display: grid; grid-template-rows: 1fr auto; width: 100%; border: var(--line) solid var(--color-stroke-neutral); border-radius: var(--radius-xl); overflow: clip; background-color: var(--color-background-default-deep); }
 .clip__screen { position: relative; width: 100%; aspect-ratio: 16 / 9; align-self: center; }
 .clip__poster { display: block; width: 100%; height: 100%; }

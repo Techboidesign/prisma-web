@@ -1,4 +1,4 @@
-/* Three visual directions for the homepage, switched by the floating panel (scripts/looks.js). Loaded on the homepage only.
+/* Three visual directions for the homepage, switched by the floating panel (components/looks). They only apply on the homepage.
    Each block sets the tokens first and then changes what makes it different. Without data-look the page is the current design.
    The display font also sets the menu, buttons, tags and links, and --font-sans the secondary text, so a direction speaks with one voice.
    All fonts are open source (SIL Open Font License) and only load when their direction is shown. */
