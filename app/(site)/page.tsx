@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import { PrismCanvas } from "@/components/effects/canvas";
+import { CommandLine, StudioTable } from "@/components/illustrations/product-demos";
 import { DefineScene, DeployScene, IterateScene } from "@/components/illustrations/steps";
 import { BlueprintArt, LookPanel, LookScript } from "@/components/looks/look-panel";
 import { Launch } from "@/components/sections/launch";
@@ -137,13 +138,19 @@ export default function Home() {
       <ThreeSteps />
       <Section className="section--flush home-tools" label="Working across the stack">
         <CardGrid className="cards--two">
-          <Card icon="table" title="Prisma Studio" footer={<CardLink to="studio">Explore Studio</CardLink>}>
+          <Card
+            icon="table"
+            title="Prisma Studio"
+            footer={<CardLink to="studio">Explore Studio</CardLink>}
+            shot={<StudioTable />}
+          >
             See what your agent did to your database. Browse, edit and share your data without writing SQL.
           </Card>
           <Card
             icon="terminal-window"
             title="CLI and Management API"
             footer={<CardLink to="docs">Read the docs</CardLink>}
+            shot={<CommandLine />}
           >
             Structured output and a <Code>--json</Code> mode everywhere. Anything your agent can run, it can also call
             from code.

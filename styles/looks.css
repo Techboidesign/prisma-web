@@ -50,8 +50,11 @@
 .looks-tune__input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: pointer; }
 .looks-tune__range { display: block; width: 100%; height: --spacing(6); margin: 0; accent-color: #2dd4bf; cursor: pointer; }
 
-/* The drawing in the header that only Blueprint has */
-.look-art { display: none; }
+/* The drawing in the header that only Blueprint has, and the small screenshots that only Grain has */
+.look-art, .card__shot { display: none; }
+/* The current design borrows the scan bars of Grain for the prism in its header */
+:root:not([data-look]) .hero--home .field--prism { mask-image: linear-gradient(#000 50%, transparent 62%), repeating-linear-gradient(90deg, #000 0 2px, transparent 2px 4px); mask-composite: intersect; }
+:root:not([data-look], [data-theme="light"]) .hero--home .field--prism { opacity: 1; filter: brightness(1.4); }
 
 /* What every direction shares */
 [data-look] {
@@ -157,13 +160,13 @@
 }
 
 /* ---------- 4. Grain: an editorial page. Quiet type set left and right, on surfaces that feel printed ---------- */
-/* The textures: noise, a halftone whose dots grow until they touch, fine rules, hatching and a dot grid. The first two are masks, so any token can colour them */
+/* The textures: noise, bars that widen until they touch, the scan bars of the prism, fine rules and hatching. The first three are masks, so any token can colour them */
 [data-look="grain"] {
   --noise: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 5 -2.2'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E");
-  --halftone: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='180'%3E%3Ccircle cx='0' cy='5' r='0.50'/%3E%3Ccircle cx='10' cy='5' r='0.50'/%3E%3Ccircle cx='5' cy='15' r='0.71'/%3E%3Ccircle cx='0' cy='25' r='0.99'/%3E%3Ccircle cx='10' cy='25' r='0.99'/%3E%3Ccircle cx='5' cy='35' r='1.31'/%3E%3Ccircle cx='0' cy='45' r='1.66'/%3E%3Ccircle cx='10' cy='45' r='1.66'/%3E%3Ccircle cx='5' cy='55' r='2.04'/%3E%3Ccircle cx='0' cy='65' r='2.43'/%3E%3Ccircle cx='10' cy='65' r='2.43'/%3E%3Ccircle cx='5' cy='75' r='2.84'/%3E%3Ccircle cx='0' cy='85' r='3.27'/%3E%3Ccircle cx='10' cy='85' r='3.27'/%3E%3Ccircle cx='5' cy='95' r='3.71'/%3E%3Ccircle cx='0' cy='105' r='4.16'/%3E%3Ccircle cx='10' cy='105' r='4.16'/%3E%3Ccircle cx='5' cy='115' r='4.62'/%3E%3Ccircle cx='0' cy='125' r='5.09'/%3E%3Ccircle cx='10' cy='125' r='5.09'/%3E%3Ccircle cx='5' cy='135' r='5.58'/%3E%3Ccircle cx='0' cy='145' r='6.07'/%3E%3Ccircle cx='10' cy='145' r='6.07'/%3E%3Ccircle cx='5' cy='155' r='6.57'/%3E%3Ccircle cx='0' cy='165' r='7.08'/%3E%3Ccircle cx='10' cy='165' r='7.08'/%3E%3Ccircle cx='5' cy='175' r='7.60'/%3E%3C/svg%3E");
+  --bars: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='6' height='180'%3E%3Cpath d='M3 0L6.1 172V180H-.1V172z'/%3E%3C/svg%3E");
+  --scan: repeating-linear-gradient(90deg, #000 0 2px, transparent 2px 4px);
   --rules: repeating-linear-gradient(90deg, var(--color-stroke-neutral) 0 1px, transparent 1px --spacing(5));
   --hatch: repeating-linear-gradient(135deg, var(--color-stroke-neutral) 0 1px, transparent 1px --spacing(2));
-  --speckle: radial-gradient(circle, var(--color-stroke-neutral-strong) 1px, transparent 1.4px) 50% 0 / --spacing(3) --spacing(3);
   --font-sans: "Inter", system-ui, sans-serif;
   --text-display: clamp(--spacing(9.5), 1.4rem + 4vw, --spacing(18)); --text-title: clamp(--spacing(6.5), 1.1rem + 1.9vw, --spacing(11)); --text-2xl: --spacing(6.5);
   --w: 450; --w-heading: 500; --w-ui: 500; --track: -0.045em; --track-heading: -0.025em; --track-ui: -0.01em; --lead-display: 1.04; --lead-title: 1.14;
@@ -174,7 +177,7 @@
   & .hero--home .hero__body { justify-items: start; text-align: start; }
   & .hero--home .display br { display: inline; }
   & .hero--home .button-row, & .hero__proof { justify-content: start; }
-  & .hero--home .field--prism { opacity: 0.55; filter: brightness(1.7); mask-image: linear-gradient(#000 50%, transparent 62%), repeating-linear-gradient(90deg, #000 0 2px, transparent 2px 4px); mask-composite: intersect; }
+  & .hero--home .field--prism { opacity: 0.55; filter: brightness(1.7); mask-image: linear-gradient(#000 50%, transparent 62%), var(--scan); mask-composite: intersect; }
   & .launch { width: 100%; gap: 0 var(--gap); }
   & .launch__way { padding: --spacing(5) 0 --spacing(5) --spacing(5); border-width: 0 0 0 1px; border-color: var(--color-stroke-neutral-strong); background: none; }
 
@@ -185,15 +188,15 @@
   & .section__head .title:has(+ .copy)::after { content: ". "; }
   & .section__head .copy { max-width: none; color: var(--color-foreground-neutral-weaker); }
 
-  /* The stack: no boxes. A rule above each product, and a texture of its own behind each picture */
+  /* The stack: no boxes. A rule above and below each product, and a texture of its own behind each picture */
   & .home-stack { border-block-start: 1px solid var(--color-stroke-neutral); }
   & .stack__beam { display: none; }
-  & .stack__item { border-width: 1px 0 0; background: none; }
+  & .stack__item { border-width: 1px 0; background: none; }
   & .stack__text { padding-inline: 0; }
   & .stack__art { border: 0; background: var(--rules), var(--color-background-neutral-weaker); }
-  & #postgres .stack__art { background: var(--speckle), var(--color-background-neutral-weaker); }
-  & #compute .stack__art { position: relative; isolation: isolate; background: var(--color-background-neutral-weaker); }
-  & #compute .stack__art::before { content: ""; position: absolute; inset: 0; z-index: -1; background-color: var(--color-accent); mask: var(--noise), radial-gradient(75% 85% at 85% 10%, rgb(0 0 0 / 0.6), transparent); mask-composite: intersect; }
+  & :is(#postgres, #compute) .stack__art { position: relative; isolation: isolate; background: var(--color-background-neutral-weaker); }
+  & :is(#postgres, #compute) .stack__art::before { content: ""; position: absolute; inset: 0; z-index: -1; background-color: var(--color-accent); mask: var(--noise), radial-gradient(75% 85% at var(--from, 85% 10%), rgb(0 0 0 / 0.6), transparent); mask-composite: intersect; }
+  & #postgres { --from: 10% 95%; }
   & .stack__joint { justify-items: start; gap: 0; padding-block: --spacing(10); text-align: start; }
   & .stack__joint::before, & .stack__joint::after { content: none; }
   & .stack__node { justify-items: start; gap: --spacing(2); padding: 0; border: 0; background: none; }
@@ -210,29 +213,40 @@
     position: relative; isolation: isolate; background-color: var(--color-background-default); color: var(--color-foreground-neutral);
   }
   & .home-steps::before { content: ""; position: absolute; inset: 0; z-index: -1; background-color: var(--color-accent); mask: var(--noise), radial-gradient(60% 70% at 100% 0, rgb(0 0 0 / 0.5), transparent); mask-composite: intersect; pointer-events: none; }
-  /* The paper runs out in a halftone, into the colour of the page below */
+  /* The paper runs out in bars, into the colour of the page below */
   & .home-steps { padding-block-end: calc(var(--spacing-section) + 180px); }
-  & .home-steps::after { content: ""; position: absolute; inset: auto 0 -1px; z-index: -1; height: 180px; background-color: var(--color-gray-950); mask: var(--halftone) 50% 100% repeat-x; pointer-events: none; }
-  & .home-steps .section__head { text-wrap: balance; }
+  & .home-steps::after { content: ""; position: absolute; inset: auto 0 -1px; z-index: -1; height: 180px; background-color: var(--color-gray-950); mask: var(--bars) 50% 100% repeat-x; pointer-events: none; }
+  & :is(.home-steps, .home-voices) .section__head { text-wrap: balance; }
   & .home-steps .cards { row-gap: --spacing(10); }
-  & .card--step { padding: 0; border: 0; background: none; }
+  /* A large number, the picture, and the words together at the bottom */
+  & .home-steps .cards { counter-reset: step; }
+  & .card--step { counter-increment: step; padding: --spacing(4) 0 0; border-width: 1px 0 0; border-color: var(--color-stroke-neutral-strong); background: none; }
+  & .card--step::before { content: counter(step); font-family: var(--font-display); font-size: var(--text-title); font-weight: var(--w); line-height: 1; letter-spacing: var(--track); color: var(--color-accent); }
   & .card--step .icon-tile { display: none; }
-  & .card--step .scene { order: 1; margin-block: auto 0; background-color: var(--color-background-neutral-weaker); }
+  & .card--step .scene { margin-block: --spacing(3) --spacing(2); padding-block: --spacing(4); background-color: var(--color-background-neutral-weaker); }
+  & .card--step .card__head { margin-block-start: auto; }
+  & .card--step .inline-code { line-height: 1; }
 
   &[data-theme="light"] .home-steps::after { background-color: #fff; }
 
   /* Studio, CLI and what developers say */
   & .home-tools { padding-block-start: var(--spacing-section); }
-  & .home-tools .card { position: relative; isolation: isolate; min-height: --spacing(72); padding: --spacing(6); border: 0; background: var(--color-background-neutral-weaker); overflow: clip; }
-  & .home-tools .card::before { content: ""; position: absolute; inset: 0; z-index: -1; background-color: var(--dots, var(--color-accent-stroke)); mask: var(--halftone) 50% calc(100% + --spacing(12)) repeat-x, linear-gradient(100deg, transparent 45%, #000); mask-composite: intersect; opacity: 0.55; }
+  & .home-tools .card { position: relative; isolation: isolate; padding: --spacing(6) --spacing(6) 0; border: 0; background: var(--color-background-neutral-weaker); overflow: clip; }
+  & .home-tools .card::before { content: ""; position: absolute; inset: 0; z-index: -1; background-color: var(--color-accent); mask: var(--scan), linear-gradient(to top left, rgb(0 0 0 / 0.55), transparent 62%); mask-composite: intersect; }
+  & .home-tools .card__foot { margin: 0; }
+  /* The tool itself, running off the bottom and the right of its card */
+  & .card__shot { display: block; height: --spacing(60); margin-block-start: --spacing(4); margin-inline-end: --spacing(-6); }
+  & .card__shot .frame { height: calc(100% + 1px); border-inline-end: 0; background-color: var(--color-background-default-deep); }
+  & .card__shot .studio { min-width: --spacing(112); } /* cut off by the frame instead of squeezed */
+
   & .home-voices .eyebrow { display: inline; font-family: var(--font-display); font-size: 1em; font-weight: var(--w); letter-spacing: var(--track); line-height: var(--lead-title); }
   & .home-voices .person__company { color: inherit; }
   & .quote { border: 0; background-color: var(--color-background-neutral-weaker); }
 
-  /* The end of the page: words left, buttons right, on a halftone in the accent colour */
+  /* The end of the page: words left, buttons right, on bars in the accent colour */
   & .closing { grid-template-rows: auto auto auto; justify-items: start; min-height: --spacing(140); text-align: start; overflow: clip; }
   & .closing .field { display: none; }
-  & .closing::before { inset: auto 0 0; z-index: -1; height: 180px; background: var(--dots, var(--color-accent-stroke)); mask: var(--halftone) 50% --spacing(12) repeat-x; }
+  & .closing::before { inset: auto 0 0; z-index: -1; height: 180px; background: var(--dots, var(--color-accent-stroke)); mask: var(--bars) 50% --spacing(12) repeat-x; }
   & .closing .title { max-width: 12ch; font-size: var(--text-display); line-height: var(--lead-display); }
   & .closing .button-row { justify-content: start; }
 }
@@ -244,7 +258,7 @@
   [data-look="blueprint"] .look-art--blueprint { display: block; }
   [data-look="dots"] .hero--home .field--prism { height: calc(195% / 8); }
   [data-look="grain"] {
-    & .hero--home .field--prism { inset-inline-start: 76%; opacity: 1; mask-image: linear-gradient(#000 50%, transparent 62%), repeating-linear-gradient(90deg, #000 0 2px, transparent 2px 4px), linear-gradient(90deg, transparent 36%, #000 46%); }
+    & .hero--home .field--prism { inset-inline-start: 76%; opacity: 1; mask-image: linear-gradient(#000 50%, transparent 62%), var(--scan), linear-gradient(90deg, transparent 36%, #000 46%); }
     & .hero--home .subtitle { max-width: --spacing(130); }
     & .launch { width: --spacing(176); }
     & .section__head[data-topic] { position: relative; padding-inline-start: calc(25% + var(--gap) / 4); }
@@ -254,8 +268,7 @@
     & .stack__item { min-height: --spacing(112); }
     & .stack__node { display: grid; grid-template-columns: subgrid; grid-column: 1 / -1; align-items: center; }
     & .stack__joint { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: --spacing(16); }
-    & .home-steps .card:nth-child(2) { margin-block-start: --spacing(12); }
-    & .home-steps .card:nth-child(3) { margin-block-start: --spacing(24); }
+    & .card__shot { margin-inline-start: 18%; }
     & .closing :is(.copy, .button-row, .note) { grid-column: 9 / -1; }
   }
   [data-look="blueprint"] .hero--home .subtitle { max-width: --spacing(120); }

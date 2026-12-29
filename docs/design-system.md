@@ -76,7 +76,7 @@ Four trial looks for the homepage only: Blueprint, Dot matrix, Grain, Velvet. Th
 - `components/looks/`: the list, the panel, and the script that remembers the choice. Grain and Velvet follow the light and dark theme, the other two are dark only.
 - Blueprint: `--l` (lightness) and `--h` (hue) set every blue. The settings button in the panel changes them, plus the paper (grid, dots, plain). To fix a choice, write its numbers in the Blueprint block.
 - Dot matrix: Geist for reading, Doto only on "three steps", "500K" and the closing title. The LED prism is the normal prism canvas at an eighth of its size, enlarged without smoothing.
-- Grain sets words left and right on printed textures: noise, halftone, fine rules, hatching and a dot grid. All are CSS masks and gradients, coloured by tokens. Its two pale bands reuse the light theme.
+- Grain sets words left and right on printed textures: noise, widening bars, scan bars, fine rules and hatching. All are CSS masks and gradients, coloured by tokens. Its two pale bands reuse the light theme.
 - `.mark` highlights words in a title like selected text, in the colours of `::selection`. Once per page at most.
 - To remove a look, delete its block and its entry in `components/looks/`. To remove the panel, take the look components out of `app/(site)/page.tsx`.
 - Fonts: SIL Open Font License, in `public/fonts/looks/`.

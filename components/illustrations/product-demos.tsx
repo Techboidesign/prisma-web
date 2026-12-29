@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import { vars } from "@/lib/cx";
 import { highlight } from "../ui/code-block";
 import { Icon } from "../ui/icon";
@@ -183,6 +184,48 @@ export function StudioTable() {
             </div>
           ))}
         </div>
+      </Frame>
+    </Live>
+  );
+}
+
+// The fields are the real ones of `create-db --json`, the values are made up
+const CREATED: [field: string, value: ReactNode][] = [
+  ["success", <Token key="v">true</Token>],
+  [
+    "projectId",
+    <Token kind="str" key="v">
+      &quot;proj_7q2k9x&quot;
+    </Token>,
+  ],
+  ["ready", <Token key="v">true</Token>],
+  [
+    "connectionString",
+    <Token kind="str" key="v">
+      &quot;postgres://db.prisma.io:5432/postgres&quot;
+    </Token>,
+  ],
+];
+
+export function CommandLine() {
+  const lines = [
+    <>
+      <Token kind="ok">$</Token> npx create-db --json
+    </>,
+    "{",
+    ...CREATED.map(([field, value], i) => (
+      <>
+        {`  "${field}": `}
+        {value}
+        {i < CREATED.length - 1 && ","}
+      </>
+    )),
+    "}",
+  ];
+  return (
+    <Live>
+      <Frame title="Terminal" icon="terminal-window">
+        <Lines lines={lines} />
       </Frame>
     </Live>
   );
