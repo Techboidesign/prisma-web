@@ -1,5 +1,5 @@
 {
-  "name": "prisma-web-prototype",
+  "name": "prisma-web",
   "version": "1.0.0",
   "private": true,
   "description": "Live web prototype of the Prisma website: 28 pages and a documented design system in plain HTML, CSS and JavaScript",

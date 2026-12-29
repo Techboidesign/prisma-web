@@ -28,8 +28,8 @@ Blueprint has its own settings for the background colour, the brightness and the
 You need [Node.js](https://nodejs.org) 22 or newer.
 
 ```bash
-git clone https://github.com/Techboidesign/prisma-web-prototype.git
-cd prisma-web-prototype
+git clone https://github.com/Techboidesign/prisma-web.git
+cd prisma-web
 npm install
 npm start
 ```
