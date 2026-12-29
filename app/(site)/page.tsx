@@ -3,7 +3,6 @@ import type { ReactNode } from "react";
 import { PrismCanvas } from "@/components/effects/canvas";
 import { DefineScene, DeployScene, IterateScene } from "@/components/illustrations/steps";
 import { BlueprintArt, LookPanel, LookScript } from "@/components/looks/look-panel";
-import { Duel } from "@/components/sections/duel";
 import { Launch } from "@/components/sections/launch";
 import { Button, ButtonRow } from "@/components/ui/button";
 import { Card, CardGrid } from "@/components/ui/card";
@@ -104,19 +103,12 @@ function CompanyRoll() {
 function ThreeSteps() {
   const title = (
     <h2 className="title" data-live="">
-      Ship a production TypeScript app
-      <br />
-      in{" "}
-      <span className="mark mark--circle mark--inside">
-        three steps
-        <svg className="mark__art wipe" aria-hidden="true" viewBox="0 0 300 76" preserveAspectRatio="none">
-          <path d="M196 6C110-2 8 8 5 38s96 36 170 33 124-20 119-42S196 2 92 11" />
-        </svg>
-      </span>
+      Ship your TypeScript app <br />
+      to production in <span className="mark">three&nbsp;steps</span>
     </h2>
   );
   return (
-    <Section center className="home-steps" head={title}>
+    <Section center className="home-steps" topic="How it works" head={title}>
       <div className="cards">
         <StepCard icon="pencil-simple-line" title="Define" art={<DefineScene />}>
           Write your data model once in <Code>contract.prisma</Code>, or let your agent write it. The ORM, the
@@ -141,28 +133,9 @@ export default function Home() {
       <LookScript />
       <Hero />
       <CompanyRoll />
-      <ThreeSteps />
-      <Section
-        center
-        head={
-          <>
-            <h2 className="title">
-              Two vendors to wire,
-              <br />
-              or one command to&nbsp;run
-            </h2>
-            <p className="copy">
-              Your agent can ship a preview of a feature branch either way.
-              <br />
-              Only one of them has it carry a secret from one vendor to the&nbsp;other.
-            </p>
-          </>
-        }
-      >
-        <Duel className="reveal" />
-      </Section>
       <HomeStack />
-      <Section className="section--flush" label="Working across the stack">
+      <ThreeSteps />
+      <Section className="section--flush home-tools" label="Working across the stack">
         <CardGrid className="cards--two">
           <Card icon="table" title="Prisma Studio" footer={<CardLink to="studio">Explore Studio</CardLink>}>
             See what your agent did to your database. Browse, edit and share your data without writing SQL.
@@ -177,7 +150,7 @@ export default function Home() {
           </Card>
         </CardGrid>
       </Section>
-      <section className="section">
+      <section className="section home-voices">
         <header className="section__head section__head--center reveal">
           <h2 className="eyebrow eyebrow--plain">
             Trusted by more than&nbsp;<span className="person__company">500K</span> monthly active developers

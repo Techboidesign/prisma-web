@@ -7,15 +7,12 @@
 .panel { position: relative; padding: --spacing(5); border: var(--line) solid var(--color-stroke-neutral); border-radius: var(--radius-xl); background: linear-gradient(var(--color-background-default), color-mix(in srgb, var(--color-accent-surface) 55%, var(--color-background-default))); overflow: clip; }
 
 /* Home */
+@keyframes mark { from { background-size: 0% 1.02em; color: var(--color-foreground-neutral); } }
 .logo-roll { padding-block: --spacing(4) --spacing(8); }
 .logo-roll .logo-roll__logo--rapha { height: --spacing(10); }
 .logo-roll .logo-roll__logo--lush, .logo-roll .logo-roll__logo--cursor, .logo-roll .logo-roll__logo--elsevier { height: --spacing(5); }
-.mark { position: relative; isolation: isolate; display: inline-block; white-space: nowrap; }
-.mark__art { position: absolute; z-index: -1; max-width: none; fill: none; stroke: var(--color-accent); stroke-width: 4; stroke-linecap: round; opacity: 0.65; overflow: visible; }
-.mark--circle { margin-inline-end: 0.18em; }
-.mark--inside { margin-inline: 0.36em 0; }
-.mark--circle .mark__art { inset: -0.28em -0.45em; width: calc(100% + 0.9em); height: calc(100% + 0.56em); }
-.mark--line .mark__art { inset: auto 0 -0.18em; width: 100%; height: 0.32em; }
+/* A highlight that looks like selected text, in the same colours as ::selection. It is drawn from left to right, as if someone drags over the words */
+.mark { padding-inline: 0.16em; margin-inline: -0.04em; color: var(--color-accent-reverse); background: linear-gradient(var(--color-accent), var(--color-accent)) 0 56% / 100% 1.02em no-repeat; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
 .card__art { margin-block-start: auto; }
 .panel--trio { padding-block: --spacing(6) --spacing(2); }
 .hero--home { background-color: var(--color-background-default); user-select: none; cursor: grab; } /* a solid ground for the prism to blend with */
@@ -130,7 +127,7 @@
 }
 
 /* Two ways to do the same job, side by side */
-.duel { display: grid; grid-template-columns: minmax(0, 1fr); border: var(--line) solid var(--color-stroke-neutral); border-radius: var(--radius-xl); overflow: clip; }
+.duel { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); background-color: var(--color-background-default); border: var(--line) solid var(--color-stroke-neutral); border-radius: var(--radius-xl); overflow: clip; }
 .duel__side { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr auto; gap: --spacing(4); min-width: 0; padding: --spacing(5); color: var(--color-foreground-neutral-weak); }
 .duel__side--lit { border-block-start: var(--line) solid var(--color-accent); background: linear-gradient(color-mix(in srgb, var(--color-accent-surface) 70%, var(--color-background-default)), var(--color-background-default)); color: var(--color-foreground-neutral); }
 .duel__head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: --spacing(1) --spacing(3); }
@@ -151,7 +148,7 @@
 .stack__beam::before { content: ""; position: absolute; inset: 0 auto 0 50%; width: 1px; translate: -50% 0; background-color: var(--color-stroke-neutral); }
 .stack__light { --trail: --spacing(120); position: sticky; inset-block-start: calc(58dvh - var(--trail) * 0.7); height: var(--trail); margin-block-start: calc(var(--trail) * -0.7); background: radial-gradient(50% 50%, color-mix(in srgb, var(--color-shine) 20%, transparent), color-mix(in srgb, var(--color-shine) 7%, transparent) 45%, transparent) 50% 74% / --spacing(10) --spacing(56) no-repeat, linear-gradient(transparent, color-mix(in srgb, var(--color-accent) 35%, transparent) 40%, var(--color-accent) 70%, color-mix(in srgb, var(--color-accent) 30%, transparent) 84%, transparent) 50% 0 / 1px 100% no-repeat; }
 .stack__text .copy { text-wrap: balance; }
-.stack__item { display: grid; grid-template-columns: minmax(0, 1fr); border: var(--line) solid var(--color-stroke-neutral); border-radius: var(--radius-xl); background-color: var(--color-background-default); overflow: clip; scroll-margin-block-start: --spacing(26); }
+.stack__item { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); border: var(--line) solid var(--color-stroke-neutral); border-radius: var(--radius-xl); background-color: var(--color-background-default); overflow: clip; scroll-margin-block-start: --spacing(26); }
 .stack__text { display: grid; justify-items: start; align-content: center; gap: --spacing(4); padding: --spacing(6) --spacing(5); }
 .stack__art { display: grid; align-items: center; min-width: 0; padding: --spacing(5); border-block-start: var(--line) solid var(--color-stroke-neutral); background: radial-gradient(70% 90%, color-mix(in srgb, var(--color-accent-surface) 75%, var(--color-background-default)), var(--color-background-default)); overflow: clip; }
 .stack__art--wall { padding-inline: 0; }
@@ -163,6 +160,7 @@
 .stack__file svg { width: --spacing(4.5); height: --spacing(4.5); color: var(--color-accent); }
 
 @media (prefers-reduced-motion: no-preference) {
+  .mark { animation: mark var(--illo) var(--ease-out) both; animation-delay: var(--duration-slow); animation-play-state: var(--intro); }
   .stack__node { animation: pop-in var(--illo) var(--ease-out) both; animation-delay: calc(var(--illo) / 2); animation-play-state: var(--intro); }
 }
 

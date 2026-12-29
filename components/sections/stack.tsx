@@ -43,12 +43,13 @@ export function StackProduct({ id, tag, icon, title, text, points, children, cla
   );
 }
 
-export function StackJoint({ file, text }: { file: string; text: string }) {
+/** What connects two parts of the stack: a shared file or a command. */
+export function StackJoint({ file, text, icon = "file-code" }: { file: string; text: string; icon?: string }) {
   return (
     <div className="stack__joint" data-live="">
       <div className="stack__node">
         <p className="stack__file">
-          <Icon name="file-code" />
+          <Icon name={icon} />
           {file}
         </p>
         <p className="small">{text}</p>
