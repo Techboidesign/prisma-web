@@ -163,12 +163,10 @@
 }
 
 /* ---------- 4. Grain: an editorial page. Quiet type set left and right, on surfaces that feel printed ---------- */
-/* The textures: noise, bars that fade in until the gaps close too, the scan bars of the prism, fine rules and hatching. The first three are masks, so any token can colour them */
+/* The textures: noise, the scan bars of the prism, fine rules and hatching. The first two are masks, so any token can colour them */
 [data-look="grain"] {
   --noise: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 5 -2.2'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E");
-  --bars: linear-gradient(transparent 30%, rgb(0 0 0 / 0.35) 60%, #000 97%), repeating-linear-gradient(90deg, #000 0 3px, transparent 3px 6px), linear-gradient(transparent, #000 75%);
   --scan: repeating-linear-gradient(90deg, #000 0 2px, transparent 2px 4px);
-  --fade: clamp(--spacing(14), 8vw, --spacing(30)); /* how long a surface takes to run out in bars */
   --foot: #083f39;
   --rules: repeating-linear-gradient(90deg, var(--color-stroke-neutral) 0 1px, transparent 1px --spacing(5));
   --hatch: repeating-linear-gradient(135deg, var(--color-stroke-neutral) 0 1px, transparent 1px --spacing(2));
@@ -210,7 +208,7 @@
   & .duel__side:not(.duel__side--lit) { background: var(--hatch); }
   & .duel__code { background-color: var(--color-background-default-deep); }
 
-  /* Two pale bands, like paper. Their colours are the light theme (styles/theme.css) with a green tint */
+  /* Two pale bands, like paper. Every surface ends in a straight cut. Their colours are the light theme (styles/theme.css) with a green tint */
   & :is(.home-steps, .home-voices) {
     --color-background-default: #dfece7; --color-background-default-deep: #eff6f3; --color-background-neutral-weaker: #d3e3dc; --color-background-neutral-weak: #d3e3dc; --color-background-neutral: #c6d9d1; --color-background-neutral-strong: #b5ccc2;
     --color-stroke-neutral: #b3c9c0; --color-stroke-neutral-strong: #93b0a4; --color-foreground-neutral: #07130f; --color-foreground-neutral-weak: #3a4d46; --color-foreground-neutral-weaker: #50645c;
@@ -218,9 +216,6 @@
     position: relative; isolation: isolate; background-color: var(--color-background-default); color: var(--color-foreground-neutral);
   }
   & .home-steps::before { content: ""; position: absolute; inset: 0; z-index: -1; background-color: var(--color-accent); mask: var(--noise), radial-gradient(60% 70% at 100% 0, rgb(0 0 0 / 0.5), transparent); mask-composite: intersect; pointer-events: none; }
-  /* A pale band starts with a clean edge and runs out in bars, into the colour of the page below */
-  & :is(.home-steps, .home-voices) { padding-block-end: calc(--spacing(5) + var(--fade)); }
-  & :is(.home-steps, .home-voices)::after { content: ""; position: absolute; inset: auto 0 -1px; z-index: -1; height: var(--fade); background-color: var(--color-gray-950); mask: var(--bars); mask-repeat: no-repeat; mask-composite: add, intersect; pointer-events: none; }
   & .home-voices .section__head { text-wrap: balance; }
   & .home-steps .title br { display: inline; }
   & .home-steps .cards { row-gap: --spacing(10); }
@@ -234,7 +229,6 @@
   & .card--step .inline-code { line-height: 1; }
   & .card--step .small { max-width: --spacing(75); } /* three lines in every step, so the titles share one line too */
 
-  &[data-theme="light"] :is(.home-steps, .home-voices)::after { background-color: #fff; }
 
   /* Studio, CLI and what developers say */
   & .home-tools { padding-block-start: var(--spacing-section); }
@@ -251,12 +245,10 @@
   & .home-voices .person__company { color: inherit; }
   & .quote { border: 0; background-color: var(--color-background-neutral-weaker); }
 
-  /* The end of the page: words left, buttons right, and green bars that grow until they are the footer */
+  /* The end of the page: words left, buttons right */
   & .closing { grid-template-rows: auto auto auto; justify-items: start; min-height: 0; text-align: start; overflow: clip; }
-  & .closing .field { display: none; }
-  & .closing { padding-block-end: calc(--spacing(5) + var(--fade)); }
-  & .closing::before { inset: auto 0 -1px; z-index: -1; height: var(--fade); background: var(--foot); mask: var(--bars); mask-repeat: no-repeat; mask-composite: add, intersect; }
-  & .site-footer { --color-background-default: var(--foot); --color-stroke-neutral: color-mix(in srgb, var(--color-accent) 28%, var(--foot)); --color-foreground-neutral-weak: color-mix(in srgb, var(--color-foreground-neutral) 78%, var(--foot)); --color-foreground-neutral-weaker: color-mix(in srgb, var(--color-foreground-neutral) 68%, var(--foot)); position: relative; margin-block-start: -1px; background-color: var(--foot); } /* 1px up, so no hairline shows between the bars and the footer */
+  & .closing::before, & .closing .field { display: none; }
+  & .site-footer { --color-background-default: var(--foot); --color-stroke-neutral: color-mix(in srgb, var(--color-accent) 28%, var(--foot)); --color-foreground-neutral-weak: color-mix(in srgb, var(--color-foreground-neutral) 78%, var(--foot)); --color-foreground-neutral-weaker: color-mix(in srgb, var(--color-foreground-neutral) 68%, var(--foot)); background-color: var(--foot); }
   & .site-footer__social-link { background-color: transparent; }
   & .closing .title { max-width: 12ch; font-size: var(--text-display); line-height: var(--lead-display); }
   & .closing .button-row { justify-content: start; }
