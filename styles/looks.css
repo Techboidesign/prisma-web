@@ -256,7 +256,7 @@
   & .closing .field { display: none; }
   & .closing { padding-block-end: calc(var(--spacing-section) / 2 + var(--fade)); }
   & .closing::before { inset: auto 0 -1px; z-index: -1; height: var(--fade); background: var(--foot); mask: var(--bars); mask-composite: add, intersect; }
-  & .site-footer { --color-background-default: var(--foot); --color-stroke-neutral: color-mix(in srgb, var(--color-accent) 28%, var(--foot)); --color-foreground-neutral-weak: color-mix(in srgb, var(--color-foreground-neutral) 78%, var(--foot)); --color-foreground-neutral-weaker: color-mix(in srgb, var(--color-foreground-neutral) 68%, var(--foot)); background-color: var(--foot); }
+  & .site-footer { --color-background-default: var(--foot); --color-stroke-neutral: color-mix(in srgb, var(--color-accent) 28%, var(--foot)); --color-foreground-neutral-weak: color-mix(in srgb, var(--color-foreground-neutral) 78%, var(--foot)); --color-foreground-neutral-weaker: color-mix(in srgb, var(--color-foreground-neutral) 68%, var(--foot)); position: relative; margin-block-start: -1px; background-color: var(--foot); } /* 1px up, so no hairline shows between the bars and the footer */
   & .site-footer__social-link { background-color: transparent; }
   & .closing .title { max-width: 12ch; font-size: var(--text-display); line-height: var(--lead-display); }
   & .closing .button-row { justify-content: start; }
