@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 import { cx } from "@/lib/cx";
 import { PLANS, type Plan } from "@/lib/pricing";
 import { Icon } from "../ui/icon";
-import { Switch } from "../ui/tabs";
+import { SegmentedControl } from "../ui/tabs";
 
 /** A name, a value for every plan (or your own cells) and, when the name needs it, a note under it. */
 export type BoardRow = [name: string, values: string[] | ReactNode, note?: string];
@@ -36,11 +36,11 @@ type PriceBoardProps = {
 export function PriceBoard({ name, corner, head, groups, className }: PriceBoardProps) {
   return (
     <div className={cx("board", className)}>
-      <Switch
+      <SegmentedControl
         name={name}
         options={PLANS.map((plan) => [plan.id, plan.name])}
         label="Plan to show"
-        className="switch--fill board__switch"
+        className="segmented-control--fill board__switch"
       />
       <table className="board__table">
         <thead className="board__head">

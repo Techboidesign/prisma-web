@@ -192,8 +192,8 @@
 /system-steps /design-system/steps 301
 /system-story-card.html /design-system/story-card 301
 /system-story-card /design-system/story-card 301
-/system-switch.html /design-system/switch 301
-/system-switch /design-system/switch 301
+/system-switch.html /design-system/segmented-control 301
+/system-switch /design-system/segmented-control 301
 /system-table.html /design-system/table 301
 /system-table /design-system/table 301
 /system-tabs.html /design-system/tabs 301
@@ -210,8 +210,8 @@
 /system-timeline /design-system/timeline 301
 /system-toast.html /design-system/toast 301
 /system-toast /design-system/toast 301
-/system-toggle.html /design-system/toggle 301
-/system-toggle /design-system/toggle 301
+/system-toggle.html /design-system/switch 301
+/system-toggle /design-system/switch 301
 /system-tooltip.html /design-system/tooltip 301
 /system-tooltip /design-system/tooltip 301
 /system-two-ways.html /design-system/two-ways 301
@@ -232,3 +232,6 @@
 /components.html /design-system 301
 /docs-components /design-system 301
 /docs-components.html /design-system 301
+
+# Components that took their Figma name
+/design-system/toggle /design-system/switch 301

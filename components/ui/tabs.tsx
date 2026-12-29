@@ -36,24 +36,29 @@ export function Tabs({ name, tabs, className }: { name: string; tabs: Tab[]; cla
   );
 }
 
-type SwitchProps = { name: string; options: [value: string, label: ReactNode][]; label: string; className?: string };
+type SegmentedControlProps = {
+  name: string;
+  options: [value: string, label: ReactNode][];
+  label: string;
+  className?: string;
+};
 
 /** A choice between a few options, next to each other. */
-export function Switch({ name, options, label, className }: SwitchProps) {
+export function SegmentedControl({ name, options, label, className }: SegmentedControlProps) {
   return (
-    <fieldset className={cx("switch", className)}>
+    <fieldset className={cx("segmented-control", className)}>
       <legend className="visually-hidden">{label}</legend>
       {options.map(([value, text], i) => (
         <Fragment key={value}>
           <input
-            className="switch__input"
+            className="segmented-control__input"
             type="radio"
             name={name}
             id={`${name}-${value}`}
             value={value}
             defaultChecked={i === 0}
           />
-          <label className="switch__option" htmlFor={`${name}-${value}`}>
+          <label className="segmented-control__option" htmlFor={`${name}-${value}`}>
             {text}
           </label>
         </Fragment>

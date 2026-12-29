@@ -313,7 +313,7 @@
   .board__head { display: table-header-group; }
   .board__group { display: table-row-group; }
   .board__row, .board__head .board__row { display: table-row; }
-  .board__corner, .board:has(.switch__input) .board__table [data-plan] { display: table-cell; } /* allowed: every plan is back in view */
+  .board__corner, .board:has(.segmented-control__input) .board__table [data-plan] { display: table-cell; } /* allowed: every plan is back in view */
   .board__corner { width: 20%; padding: --spacing(5) --spacing(4); vertical-align: bottom; }
   .board__plan, .board__cell { padding-inline: --spacing(3); border-inline-start: var(--line) solid var(--color-stroke-neutral); }
   .board__plan--lit, .board__cell--lit { background-color: color-mix(in srgb, var(--color-accent-surface) 45%, transparent); }

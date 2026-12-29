@@ -8,7 +8,7 @@ import { Card, CardGrid } from "@/components/ui/card";
 import { Icon, IconTile } from "@/components/ui/icon";
 import { Closing, Section } from "@/components/ui/section";
 import { SiteLink } from "@/components/ui/site-link";
-import { Switch } from "@/components/ui/tabs";
+import { SegmentedControl } from "@/components/ui/tabs";
 import { Ticks } from "@/components/ui/ticks";
 import { vars } from "@/lib/cx";
 import type { LinkTarget } from "@/lib/links";
@@ -193,7 +193,14 @@ export default function Partners() {
       >
         <EarnCalculator
           initialPrice={Number(PLANS[0][0])}
-          planSwitch={<Switch name="earn-plan" options={PLANS} label="The plan they are on" className="switch--fill" />}
+          planSwitch={
+            <SegmentedControl
+              name="earn-plan"
+              options={PLANS}
+              label="The plan they are on"
+              className="segmented-control--fill"
+            />
+          }
         />
       </Section>
       <Section

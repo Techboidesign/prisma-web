@@ -87,10 +87,10 @@
 .choice__box:checked::before { scale: 1; }
 .choice__box--radio { border-radius: 50%; }
 .choice__box--radio::before { width: --spacing(2); height: --spacing(2); border-radius: 50%; clip-path: none; }
-.toggle { flex: none; width: --spacing(10); height: --spacing(6); margin: 0; padding: 3px; border: var(--line) solid var(--color-stroke-neutral-strong); border-radius: var(--radius-full); background-color: var(--color-background-neutral); appearance: none; cursor: pointer; transition: background-color var(--duration-base) var(--ease-base), border-color var(--duration-base) var(--ease-base); }
-.toggle::before { content: ""; display: block; width: --spacing(4); height: --spacing(4); border-radius: 50%; background-color: var(--color-foreground-neutral-weak); transition: translate var(--duration-base) var(--ease-out), background-color var(--duration-base) var(--ease-base); }
-.toggle:checked { border-color: var(--color-accent); background-color: var(--color-accent); }
-.toggle:checked::before { translate: --spacing(4) 0; background-color: var(--color-accent-reverse); }
+.switch { flex: none; width: --spacing(10); height: --spacing(6); margin: 0; padding: 3px; border: var(--line) solid var(--color-stroke-neutral-strong); border-radius: var(--radius-full); background-color: var(--color-background-neutral); appearance: none; cursor: pointer; transition: background-color var(--duration-base) var(--ease-base), border-color var(--duration-base) var(--ease-base); }
+.switch::before { content: ""; display: block; width: --spacing(4); height: --spacing(4); border-radius: 50%; background-color: var(--color-foreground-neutral-weak); transition: translate var(--duration-base) var(--ease-out), background-color var(--duration-base) var(--ease-base); }
+.switch:checked { border-color: var(--color-accent); background-color: var(--color-accent); }
+.switch:checked::before { translate: --spacing(4) 0; background-color: var(--color-accent-reverse); }
 .choice:has(:disabled) { opacity: 0.45; cursor: not-allowed; }
 
 /* Post card */
