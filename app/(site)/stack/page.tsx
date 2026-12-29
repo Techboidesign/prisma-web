@@ -62,7 +62,7 @@ const POSTS: Post[] = [
   {
     cover: "post1",
     title: "How to use Prisma ORM with Next.js",
-    text: "Learn how to build a fullstack Next.js app with Prisma Postgres from scratch! This tutorial starts with bootstrapping an app using create-next-app and provides step-by-step instructions for gradually adding more functionality.",
+    text: "Learn how to build a fullstack Next.js app with Prisma Postgres from scratch! This tutorial starts with bootstrapping an app using create-next-app and provides step-by-step instructions for gradually adding more\u00a0functionality.",
     to: GUIDE,
   },
   {

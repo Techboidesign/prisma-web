@@ -113,7 +113,7 @@ export default function Careers() {
       </Section>
       <TeamPhotos />
       <Split
-        title="Solve challenging technical problems"
+        title={"Solve challenging technical\u00a0problems"}
         text="Prisma is building the data access layer for modern applications. If you're drawn to the technology powering large companies but desire the challenges and freedom of a startup, then consider joining us!"
       >
         <SchemaChange />

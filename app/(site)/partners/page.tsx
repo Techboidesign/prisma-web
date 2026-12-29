@@ -142,7 +142,7 @@ export default function Partners() {
           <h1 className="display" style={vars({ i: 1 })}>
             One link in,
             <br />
-            15% out, every month
+            15% out, every&nbsp;month
           </h1>
           <p className="subtitle" style={vars({ i: 2 })}>
             Share Prisma with your audience and earn 15% of what every workspace you refer pays, with no time limit.

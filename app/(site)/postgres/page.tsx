@@ -58,7 +58,7 @@ const STEPS: TimelineStep[] = [
 const USES = [
   {
     icon: "flask",
-    title: "Dev and test environments",
+    title: "Dev and test\u00a0environments",
     text: "First-class TypeScript support catches errors at compile time. Schema changes reflect instantly in your code.",
   },
   {
@@ -70,7 +70,7 @@ const USES = [
     icon: "flow-arrow",
     title: "Agentic workflows",
     // \u2011 is a hyphen that does not break the line
-    text: "Agents query data and store memory via MCP. Developers govern with Prisma schema. The database becomes a human\u2011AI collaboration layer.",
+    text: "Agents query data and store memory via MCP. Developers govern with Prisma schema. The database becomes a human\u2011AI collaboration\u00a0layer.",
   },
   {
     icon: "buildings",

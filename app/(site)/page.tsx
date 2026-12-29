@@ -53,7 +53,7 @@ function Hero() {
         <PrismCanvas beam glass={0.4} />
         <h1 className="display">
           Your TypeScript app,
-          <br className="wide-only" /> from prompt to production
+          <br className="wide-only" /> from prompt to&nbsp;production
         </h1>
         <p className="subtitle" style={vars({ i: 1 })}>
           A type-safe ORM, managed Postgres and app hosting that your coding agent can run on its own.
@@ -149,12 +149,12 @@ export default function Home() {
             <h2 className="title">
               Two vendors to wire,
               <br />
-              or one command to run
+              or one command to&nbsp;run
             </h2>
             <p className="copy">
               Your agent can ship a preview of a feature branch either way.
               <br />
-              Only one of them has it carry a secret from one vendor to the other.
+              Only one of them has it carry a secret from one vendor to the&nbsp;other.
             </p>
           </>
         }
