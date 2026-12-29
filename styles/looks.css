@@ -1,0 +1,191 @@
+/* Three visual directions for the homepage, switched by the floating panel (components/looks). They only apply on the homepage.
+   Each block sets the tokens first and then changes what makes it different. Without data-look the page is the current design.
+   The display font also sets the menu, buttons, tags and links, and --font-sans the secondary text, so a direction speaks with one voice.
+   All fonts are open source (SIL Open Font License) and only load when their direction is shown. */
+@font-face { font-family: "Martian Mono"; src: url("/fonts/looks/martian-mono-latin-standard-normal.woff2") format("woff2"); font-weight: 100 800; font-stretch: 75% 112.5%; font-display: swap; }
+@font-face { font-family: "Geist"; src: url("/fonts/looks/geist-latin-wght-normal.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: "Geist Mono"; src: url("/fonts/looks/geist-mono-latin-wght-normal.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: "Doto"; src: url("/fonts/looks/doto-latin-full-normal.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: "Syne"; src: url("/fonts/looks/syne-latin-wght-normal.woff2") format("woff2"); font-weight: 400 800; font-display: swap; }
+
+/* The panel. It keeps its own colours, so it never takes part in what it compares */
+.looks { position: fixed; inset: auto auto max(--spacing(4), env(safe-area-inset-bottom)) 50%; z-index: 30; display: flex; align-items: center; gap: 2px; padding: 4px; translate: -50% 0; border-radius: var(--radius-full); background-color: #17171a; color: #fff; box-shadow: 0 0 0 1px rgb(255 255 255 / 0.16), 0 12px 32px -8px rgb(0 0 0 / 0.5); font: 500 0.875rem/1.2 "Inter", system-ui, sans-serif; view-transition-name: looks; }
+.looks__step, .looks__open { min-height: --spacing(11); border: 0; border-radius: var(--radius-full); background: none; color: inherit; font: inherit; }
+.looks__step { display: grid; place-items: center; width: --spacing(11); }
+.looks__step svg { width: --spacing(4.5); height: --spacing(4.5); }
+.looks__open { display: flex; align-items: center; justify-content: center; gap: --spacing(2); min-width: --spacing(38); padding-inline: --spacing(3); }
+.looks__label { color: #a5a5ad; }
+.looks-list { position: fixed; inset: auto auto calc(max(--spacing(4), env(safe-area-inset-bottom)) + --spacing(16)) 50%; width: min(--spacing(84), 100vw - --spacing(8)); max-height: calc(100dvh - --spacing(28)); margin: 0; padding: --spacing(2); translate: -50% 0; border: 0; border-radius: var(--radius-2xl); overflow-y: auto; background-color: #17171a; color: #fff; box-shadow: 0 0 0 1px rgb(255 255 255 / 0.16), 0 24px 64px -12px rgb(0 0 0 / 0.6); font: 400 0.875rem/1.3 "Inter", system-ui, sans-serif; }
+.looks-list fieldset { margin: 0; padding: 0; border: 0; }
+.looks-list__title { padding: --spacing(2) --spacing(2.5); color: #a5a5ad; font-size: 0.8125rem; }
+.looks-list__item { position: relative; display: flex; align-items: center; gap: --spacing(3); padding: --spacing(2) --spacing(2.5); border-radius: 10px; }
+.looks-list__input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: pointer; }
+.looks-list__item:has(:checked) { background-color: #2c2c31; }
+.looks-list__item:has(:focus-visible) { outline: 2px solid #fff; outline-offset: -2px; }
+.looks-list__swatch { flex: none; width: --spacing(9); height: --spacing(9); border-radius: var(--radius-lg); box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.18); }
+.looks-list__text { display: grid; }
+.looks-list__name { font-size: 1.0625rem; font-weight: 700; }
+.looks-list__note { color: #a5a5ad; font-size: var(--text-xs); }
+.looks-list__name--blueprint { font: 500 0.9375rem/1.4 "Martian Mono"; }
+.looks-list__name--dots { font: 900 1.1875rem/1.2 "Doto"; }
+.looks-list__name--velvet { font-family: "Syne"; font-weight: 800; }
+@media (hover: hover) and (pointer: fine) {
+  .looks__step:hover, .looks__open:hover, .looks-list__item:hover { background-color: #2c2c31; }
+}
+
+/* Settings of Blueprint. On a wide screen they open in the corner, so the page stays in view while it changes */
+.looks__tune { display: none; }
+[data-look="blueprint"] .looks__tune { display: grid; }
+.looks-tune { position: fixed; inset: auto auto calc(max(--spacing(4), env(safe-area-inset-bottom)) + --spacing(16)) 50%; width: min(--spacing(84), 100vw - --spacing(8)); margin: 0; padding: --spacing(4); translate: -50% 0; border: 0; border-radius: var(--radius-2xl); background-color: #17171a; color: #fff; box-shadow: 0 0 0 1px rgb(255 255 255 / 0.16), 0 24px 64px -12px rgb(0 0 0 / 0.6); font: 400 0.875rem/1.3 "Inter", system-ui, sans-serif; font-stretch: 100%; }
+.looks-tune:popover-open { display: grid; gap: --spacing(4); }
+.looks-tune fieldset { margin: 0; padding: 0; border: 0; }
+.looks-tune__label { display: block; margin-block-end: --spacing(2); padding: 0; color: #c9c9d0; font-size: 0.8125rem; }
+.looks-tune__row { display: grid; grid-template-columns: repeat(6, 1fr); gap: --spacing(1.5); }
+.looks-tune__row--grid { grid-template-columns: repeat(3, 1fr); }
+.looks-tune__option { position: relative; display: grid; justify-items: center; align-content: center; gap: --spacing(1.5); min-height: --spacing(11); border-radius: var(--radius-lg); font-size: var(--text-2xs); box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.18); }
+.looks-tune__option--colour { align-content: end; min-height: --spacing(14); padding-block-end: --spacing(1.5); background-color: oklch(var(--l) calc(var(--l) * 0.45) var(--h)); }
+.looks-tune__option:has(:checked) { box-shadow: inset 0 0 0 2px #fff; }
+.looks-tune__option:has(:focus-visible) { outline: 2px solid #fff; outline-offset: 2px; }
+.looks-tune__input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: pointer; }
+.looks-tune__range { display: block; width: 100%; height: --spacing(6); margin: 0; accent-color: #2dd4bf; cursor: pointer; }
+
+/* The drawing in the header that only Blueprint has */
+.look-art { display: none; }
+
+/* What every direction shares */
+[data-look] {
+  --font-ui: var(--font-display);
+  & .display, & .title { font-weight: var(--w); font-stretch: var(--stretch, 100%); letter-spacing: var(--track); line-height: var(--lead-title); }
+  & .display { line-height: var(--lead-display); }
+  & :is(.heading, .person__name, .menu__title, .site-footer__title) { font-stretch: var(--stretch, 100%); font-weight: var(--w-heading); letter-spacing: var(--track-heading); }
+  & :is(.button, .site-nav__link, .site-nav__name, .menu__link, .menu__item, .link, .tag, .eyebrow, .launch__name, .duel__name) { font-family: var(--font-ui); font-stretch: var(--stretch, 100%); font-weight: var(--w-ui); letter-spacing: var(--track-ui, 0); text-transform: none; }
+  & .machine text, & .scene text { font-family: var(--font-sans); font-stretch: var(--stretch, 100%); }
+}
+
+/* ---------- 1. Blueprint: a technical drawing on violet blue. The three steps slide by like a long sheet ---------- */
+[data-look="blueprint"] {
+  /* Two numbers set every blue on the page: how light the paper is and where it sits between blue and violet. The panel changes both */
+  --l: 0.16; --h: 266;
+  --color-background-default: oklch(var(--l) calc(var(--l) * 0.45) var(--h));
+  --color-background-default-deep: oklch(calc(var(--l) - 0.05) calc(var(--l) * 0.38) var(--h));
+  --color-background-neutral-weaker: oklch(calc(var(--l) + 0.02) calc(var(--l) * 0.46) var(--h));
+  --color-background-neutral-weak: oklch(calc(var(--l) + 0.035) calc(var(--l) * 0.48) var(--h));
+  --color-background-neutral: oklch(calc(var(--l) + 0.07) calc(var(--l) * 0.4 + 0.02) var(--h));
+  --color-background-neutral-strong: oklch(calc(var(--l) + 0.17) 0.09 var(--h));
+  --color-foreground-neutral: #fff; --color-foreground-neutral-weak: oklch(0.83 0.045 var(--h)); --color-foreground-neutral-weaker: oklch(0.77 0.055 var(--h));
+  --color-stroke-neutral-stronger: #fff; --color-stroke-neutral-strong: oklch(calc(var(--l) + 0.3) 0.1 var(--h)); --color-stroke-neutral: oklch(calc(var(--l) + 0.17) 0.085 var(--h)); --color-stroke-neutral-weak: oklch(calc(var(--l) + 0.1) 0.07 var(--h));
+  --color-accent: #2dd4bf; --color-accent-strong: #5eead4; --color-accent-press: #14b8a6; --color-accent-reverse: oklch(0.17 0.06 var(--h)); --color-accent-surface: color-mix(in oklab, #2dd4bf 12%, var(--color-background-default)); --color-accent-stroke: color-mix(in oklab, #2dd4bf 40%, var(--color-background-default)); --color-accent-glow: #99f6e4; --color-shine: #2dd4bf;
+  --color-code-keyword: #5eead4; --color-code-string: oklch(0.83 0.08 290); --color-code-function: oklch(0.84 0.08 245);
+  --font-display: "Martian Mono", ui-monospace, monospace; --font-sans: "Martian Mono", ui-monospace, monospace; --font-mono: "Martian Mono", ui-monospace, monospace;
+  --text-display: clamp(--spacing(7), 0.9rem + 3.2vw, --spacing(12.5)); --text-title: clamp(--spacing(6), 1.1rem + 1.6vw, --spacing(10)); --text-subtitle: --spacing(4); --text-xl: --spacing(4.5); --text-2xl: --spacing(5.5); --text-base: 0.9375rem; --text-sm: 0.8125rem; --text-xs: 0.6875rem;
+  --w: 400; --w-heading: 500; --w-ui: 500; --track: -0.06em; --track-heading: -0.04em; --track-ui: -0.03em; --lead-display: 1.18; --lead-title: 1.2; --stretch: 75%;
+  --radius-md: 0px; --radius-xl: 0px; --radius-sm: 0px; --radius-full: 0px;
+  & body { font-stretch: 75%; --ink: rgb(255 255 255 / 0.045); background-image: linear-gradient(var(--ink) 1px, transparent 1px), linear-gradient(90deg, var(--ink) 1px, transparent 1px); background-size: --spacing(6) --spacing(6); background-position: 50% 0; }
+  &[data-grid="dots"] body { --ink: rgb(255 255 255 / 0.13); background-image: radial-gradient(circle, var(--ink) 1px, transparent 1.4px); }
+  &[data-grid="none"] body { background-image: none; }
+  & .hero--home { background: none; }
+  & .hero--home .field--prism, & .closing .field, & .theme-switch { display: none; }
+  & .hero--home .hero__body, & .section__head { justify-items: start; text-align: start; }
+  & .hero--home .button-row, & .hero__proof { justify-content: start; }
+  & .look-art--blueprint { position: absolute; z-index: -1; inset: --spacing(38) max(var(--gutter), (100% - --spacing(312)) / 2) auto auto; grid-area: auto; width: min(--spacing(160), 46%); pointer-events: none; }
+  & .look-art svg { display: block; width: 100%; height: auto; overflow: visible; }
+  & .machine, & .scene { --color-accent-stroke: oklch(0.62 0.12 var(--h)); --color-accent-surface: var(--color-background-default); --color-accent: oklch(0.8 0.08 var(--h)); }
+  & .machine text, & .scene text { font-size: 11px; letter-spacing: -0.04em; }
+  & .base__glow { display: none; }
+  & .iso__side, & .iso__top { fill: var(--color-background-default); }
+  & :is(.card, .launch__way, .stack__item, .quote, .duel, .site-header__bar) { border-color: var(--color-stroke-neutral-strong); background: var(--color-background-default); box-shadow: none; }
+  & .stack__art { background: var(--color-background-neutral-weak); }
+  & .duel__side--lit { background: var(--color-background-neutral); }
+  & .closing { margin-block: var(--spacing-section); margin-inline: max(var(--gutter), (100% - var(--container-page)) / 2); border: 1px solid var(--color-stroke-neutral-strong); background-color: var(--color-background-default); }
+  & .closing::before { display: none; }
+}
+
+/* ---------- 2. Dot matrix: a panel on a machine. an LED wall behind calm type, and products that build up from pixels ---------- */
+[data-look="dots"] {
+  --color-background-default: #111315; --color-background-default-deep: #060708; --color-background-neutral-strong: #3c4247; --color-background-neutral: #23272a; --color-background-neutral-weak: #1a1d1f; --color-background-neutral-weaker: #17191b;
+  --color-foreground-neutral: #dfe3e1; --color-foreground-neutral-weak: #98a09f; --color-foreground-neutral-weaker: #858d8c; --color-stroke-neutral-stronger: #dfe3e1; --color-stroke-neutral-strong: #3c4247; --color-stroke-neutral: #2a2e31; --color-stroke-neutral-weak: #1f2325;
+  --color-accent: #2dd4bf; --color-accent-strong: #5eead4; --color-accent-press: #14b8a6; --color-accent-reverse: #000; --color-accent-surface: #0d2b28; --color-accent-stroke: #1c5a52; --color-accent-glow: #99f6e4; --color-shine: #2dd4bf;
+  --color-code-keyword: #5eead4; --color-code-string: #b7c4c1; --color-code-function: #a5c9ee;
+  --font-display: "Geist", system-ui, sans-serif; --font-sans: "Geist", system-ui, sans-serif; --font-pixel: "Doto", ui-monospace, monospace; --font-mono: "Geist Mono", ui-monospace, monospace;
+  --text-display: clamp(--spacing(9.5), 1.3rem + 4.3vw, --spacing(20)); --text-title: clamp(--spacing(7.5), 1.3rem + 2.2vw, --spacing(13)); --text-xl: --spacing(5); --text-2xl: --spacing(6.5);
+  --w: 600; --w-heading: 600; --w-ui: 500; --track: -0.05em; --track-heading: -0.025em; --track-ui: -0.005em; --lead-display: 1; --lead-title: 1.08;
+  --radius-md: 4px; --radius-xl: 8px;
+  --unlit: radial-gradient(circle, #1a1e20 1px, transparent 1.4px) 0 0 / 8px 8px, #060708;
+  --steps: polygon(0 6px, 3px 6px, 3px 3px, 6px 3px, 6px 0, calc(100% - 6px) 0, calc(100% - 6px) 3px, calc(100% - 3px) 3px, calc(100% - 3px) 6px, 100% 6px, 100% calc(100% - 6px), calc(100% - 3px) calc(100% - 6px), calc(100% - 3px) calc(100% - 3px), calc(100% - 6px) calc(100% - 3px), calc(100% - 6px) 100%, 6px 100%, 6px calc(100% - 3px), 3px calc(100% - 3px), 3px calc(100% - 6px), 0 calc(100% - 6px));
+  & :is(.tag, .hero__proof, .stack__node .small) { font-family: var(--font-mono); }
+  /* The dot font only where it is large and short: three steps, 500K and the last headline */
+  & :is(.mark, .eyebrow .person__company, .closing .title) { font-family: var(--font-pixel); font-weight: 900; font-variation-settings: "ROND" 0; letter-spacing: -0.06em; color: var(--color-accent); }
+  & .eyebrow .person__company { font-size: 1.75em; line-height: 1; vertical-align: -0.08em; }
+  & .eyebrow { font-size: var(--text-lg); }
+  & .closing .title { font-size: clamp(2.25rem, 1rem + 5vw, 5rem); }
+  & .mark__art { display: none; }
+  & .mark { margin-inline: 0.12em 0; font-size: 1.12em; line-height: 0.9; }
+  & .closing .field, & .theme-switch { display: none; }
+  /* The prism on an LED wall: drawn at an eighth of its size, enlarged without smoothing, and seen through a sheet with round holes */
+  & .hero--home .field--prism { min-width: 12.5vw; height: calc(135% / 8); scale: 8; image-rendering: pixelated; opacity: 1; }
+  & .hero--home::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: radial-gradient(--spacing(96) --spacing(28) at 50% --spacing(100), color-mix(in srgb, var(--color-background-default) 70%, transparent) 40%, transparent), radial-gradient(circle, transparent 2.3px, var(--color-background-default) 3px) 0 0 / 8px 8px; }
+  & .hero--home .display::after { content: ""; display: inline-block; width: 0.42em; height: 0.72em; margin-inline-start: 0.12em; background-color: var(--color-accent); }
+  /* Buttons with stepped corners. Pixels fill them on hover */
+  & .button { clip-path: var(--steps); border-radius: 0; background-image: conic-gradient(from 270deg at var(--px) var(--px), rgb(255 255 255 / 0.28) 25%, transparent 0); background-size: 6px 6px; transition: --px var(--duration-slow) var(--ease-out), background-color var(--duration-fast) var(--ease-base), scale var(--duration-fast) var(--ease-out); }
+  & .button--secondary { border-color: transparent; background-color: #2a2f32; }
+  & .icon-tile { clip-path: var(--steps); border-color: transparent; border-radius: 0; background-color: #12332f; }
+  & :is(.card, .launch__way, .stack__item, .duel, .quote) { background: var(--color-background-neutral-weaker); }
+  & .stack__art { border-color: transparent; background: var(--unlit); }
+  & .duel__side--lit { background: #14211f; }
+  /* The stack line as a row of pixels */
+  & .stack__beam::before { width: 3px; background: linear-gradient(var(--color-stroke-neutral-strong) 3px, transparent 0) 0 0 / 3px 8px; }
+  & .stack__light { background-size: --spacing(10) --spacing(56), 3px 100%; mask-image: linear-gradient(#000 3px, rgb(0 0 0 / 0.25) 0); mask-size: 100% 8px; }
+  & .closing { position: relative; margin-block: var(--spacing-section); margin-inline: max(var(--gutter), (100% - var(--container-page)) / 2); padding-inline: --spacing(6); padding-block: --spacing(24) --spacing(36); border-radius: var(--radius-xl); background: var(--unlit); overflow: clip; }
+  /* A halftone: rows of pixels that grow towards the bottom edge */
+  & .closing::before { inset: auto 0 0; height: 96px; border: 0; mask: none; opacity: 0.55; background: linear-gradient(90deg, #2dd4bf 1px, transparent 0) 0 3px / 8px 1px repeat-x, linear-gradient(90deg, #2dd4bf 1px, transparent 0) 0 11px / 8px 1px repeat-x, linear-gradient(90deg, #2dd4bf 2px, transparent 0) 0 19px / 8px 2px repeat-x, linear-gradient(90deg, #2dd4bf 2px, transparent 0) 0 27px / 8px 2px repeat-x, linear-gradient(90deg, #2dd4bf 3px, transparent 0) 0 34px / 8px 3px repeat-x, linear-gradient(90deg, #2dd4bf 3px, transparent 0) 0 42px / 8px 3px repeat-x, linear-gradient(90deg, #2dd4bf 4px, transparent 0) 0 50px / 8px 4px repeat-x, linear-gradient(90deg, #2dd4bf 5px, transparent 0) 0 57px / 8px 5px repeat-x, linear-gradient(90deg, #2dd4bf 5px, transparent 0) 0 65px / 8px 5px repeat-x, linear-gradient(90deg, #2dd4bf 6px, transparent 0) 0 73px / 8px 6px repeat-x, linear-gradient(90deg, #2dd4bf 7px, transparent 0) 0 80px / 8px 7px repeat-x, linear-gradient(90deg, #2dd4bf 8px, transparent 0) 0 88px / 8px 8px repeat-x; }
+}
+@media (hover: hover) and (pointer: fine) {
+  [data-look="dots"] .button:hover { --px: 4px; }
+}
+
+/* ---------- 3. Velvet: the current design, light and dark, in one wide and confident typeface ---------- */
+[data-look="velvet"] {
+  --font-display: "Syne", system-ui, sans-serif; --font-sans: "Syne", system-ui, sans-serif;
+  --text-display: clamp(1.4375rem, 0.35rem + 4.7vw, --spacing(17)); --text-title: clamp(--spacing(5), --spacing(2) + 3.2vw, --spacing(12));
+  --w: 800; --w-heading: 700; --w-ui: 600; --track: -0.035em; --track-heading: -0.015em; --lead-display: 1.05; --lead-title: 1.12;
+  & body { font-weight: 500; font-variant-numeric: lining-nums; }
+}
+/* On white the usual teal looks muddy. This one is cleaner, and the buttons keep the bright teal of the dark theme */
+[data-look="velvet"][data-theme="light"] {
+  --color-accent: #007d74; --color-accent-strong: #00685f; --color-accent-surface: #e3fbf6; --color-accent-stroke: #8ce5d7;
+  & .button--primary { background-color: #2dd4bf; color: #04211d; }
+}
+
+/* ---------- Wider screens ---------- */
+@media (width >= theme(--breakpoint-lg)) {
+  [data-look="blueprint"] .look-art--blueprint { display: block; }
+  [data-look="dots"] .hero--home .field--prism { height: calc(195% / 8); }
+  [data-look="blueprint"] .hero--home .subtitle { max-width: --spacing(120); }
+  [data-look="blueprint"] .hero--home .display { font-size: clamp(2rem, 3.4vw, 3.125rem); }
+}
+
+/* ---------- What happens while you scroll. All of it follows the scroll position, so nothing runs on its own ---------- */
+@property --px { syntax: "<length>"; inherits: false; initial-value: 0px; }
+@property --dot { syntax: "<length>"; inherits: false; initial-value: 14px; }
+@media (prefers-reduced-motion: no-preference) {
+  [data-look="dots"] .hero--home .display::after { animation: look-caret var(--loop-caret) steps(1) infinite; animation-play-state: var(--loop); }
+  @supports (animation-timeline: view()) {
+    [data-look="dots"] :is(.stack__item, .card--step) { mask-image: conic-gradient(from 270deg at var(--dot) var(--dot), #000 25%, transparent 0); mask-size: 14px 14px; animation: look-halftone linear both; animation-timeline: view(); animation-range: entry --spacing(8) entry --spacing(104); }
+  }
+}
+/* Blueprint: the steps stay on screen and slide by from right to left, like a long drawing pulled over a desk */
+@media (prefers-reduced-motion: no-preference) and (min-height: 44rem) {
+  @supports (animation-timeline: view()) {
+    [data-look="blueprint"] .home-steps { display: block; height: 260vh; overflow-x: clip; view-timeline: --sheet; }
+    [data-look="blueprint"] .home-steps .section__head { position: sticky; inset-block-start: --spacing(28); }
+    [data-look="blueprint"] .home-steps .cards { position: sticky; inset-block-start: --spacing(68); display: flex; gap: 0; width: max-content; animation: look-slide linear both; animation-timeline: --sheet; animation-range: contain 0% contain 100%; }
+    [data-look="blueprint"] .home-steps .card { width: min(--spacing(136), 84vw); }
+    [data-look="blueprint"] .home-steps .card + .card { border-inline-start: 0; }
+  }
+}
+@keyframes look-halftone { from { --dot: 0px; } to { --dot: 14px; } }
+@keyframes look-slide { from { translate: 22vw 0; } to { translate: calc(-100% + min(100vw - 2 * var(--gutter), var(--container-page))) 0; } }
+@keyframes look-caret { 50% { opacity: 0; } }
+@media (width >= theme(--breakpoint-lg)) {
+  .looks-tune { inset-inline: auto --spacing(4); inset-block-end: --spacing(4); translate: 0 0; }
+}

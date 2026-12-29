@@ -1,0 +1,18 @@
+/* Entry point. Tailwind brings the scale and the utilities, our components are written on top of that scale.
+   Every rule on the site lives in one of these layers. */
+@layer theme, base, components, sections, utilities;
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities);
+@import "./fonts.css";
+@import "./theme.css" layer(theme);
+@import "./reset.css" layer(base);
+@import "./base.css" layer(base);
+@import "./components.css" layer(components);
+@import "./library.css" layer(components);
+@import "./illustrations.css" layer(components);
+@import "./sections.css" layer(sections);
+@import "./docs.css" layer(sections);
+@import "./pages.css" layer(sections);
+@import "./system.css" layer(sections);
+@import "./utilities.css" layer(utilities);
+@import "./looks.css";

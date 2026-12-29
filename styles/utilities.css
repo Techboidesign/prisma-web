@@ -1,0 +1,21 @@
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.is-off { opacity: 0.45; cursor: not-allowed; } /* pages that are not designed yet: visible, faded, not clickable */
+.text-center { text-align: center; }
+
+/* Reveal: components/effects/page-effects.tsx only hides blocks that start below the fold */
+@media (prefers-reduced-motion: no-preference) {
+  .reveal.is-waiting { opacity: 0; translate: 0 var(--rise); }
+  .reveal.is-waiting.is-in {
+    opacity: 1;
+    translate: 0 0;
+    transition: opacity var(--reveal-fade) var(--ease-base) var(--delay, 0ms), translate var(--reveal-rise) var(--ease-out) var(--delay, 0ms);
+  }
+}
+
+/* Live: intros wait and loops rest until the block is on screen (components/effects/page-effects.tsx) */
+.js [data-live] { --intro: paused; --loop: paused; }
+.js [data-live].is-seen { --intro: running; }
+.js [data-live].is-live { --loop: running; }
+:root:has(.motion-toggle__input:checked) { --loop: paused; }
+:root:has(.motion-toggle__input:checked) [data-live] { --loop: paused; }
+[hidden] { display: none; } /* in the last layer, so a component can't show what a script has hidden */

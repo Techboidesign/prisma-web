@@ -1,0 +1,182 @@
+/* Eclipse tokens on Tailwind's scale. A name here is the last part of the Figma variable:
+   color/background/background-neutral in Figma is --color-background-neutral here and bg-background-neutral as a utility.
+   Spacing is Tailwind's 4px step: --spacing(4) is 1rem, gap-4 in Figma.
+   Primitives > semantic > accent. Components read semantic and accent tokens only. */
+
+@theme static {
+  --spacing: 0.25rem;
+  --spacing-section: clamp(4rem, 2.5rem + 5vw, 7rem);
+  --breakpoint-md: 48rem;
+  --breakpoint-lg: 64rem;
+  --container-page: 75rem;
+
+  /* colour primitives: the same hex values as in Figma */
+  --color-teal-50: #f0fdfa;   --color-teal-100: #ccfbf1;   --color-teal-200: #99f6e4;   --color-teal-300: #5eead4;
+  --color-teal-400: #2dd4bf;  --color-teal-500: #14b8a6;   --color-teal-600: #0d9488;   --color-teal-700: #0f766e;
+  --color-teal-800: #115e59;  --color-teal-900: #134e4a;   --color-teal-950: #042f2e;
+  --color-indigo-50: #eef2ff;  --color-indigo-100: #e0e7ff; --color-indigo-200: #c7d2fe; --color-indigo-300: #a5b4fc;
+  --color-indigo-400: #818cf8; --color-indigo-500: #6366f1; --color-indigo-600: #4f46e5; --color-indigo-700: #4338ca;
+  --color-indigo-800: #3730a3; --color-indigo-900: #312e81; --color-indigo-950: #1e1b4b;
+  --color-gray-50: #f9fafb;   --color-gray-100: #f3f4f6;   --color-gray-200: #e5e7eb;   --color-gray-300: #d1d5db;
+  --color-gray-400: #9ca3af;  --color-gray-500: #6b7280;   --color-gray-600: #4b5563;   --color-gray-700: #374151;
+  --color-gray-800: #1f2937;  --color-gray-900: #111827;   --color-gray-950: #030712;
+  --color-red-400: #f87171;   --color-red-600: #dc2626;    --color-red-950: #450a0a;
+  --color-orange-400: #fb923c; --color-orange-600: #ea580c; --color-orange-950: #431407;
+
+  /* type */
+  --font-display: "Mona Sans", system-ui, sans-serif;
+  --font-sans: "Inter", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --text-2xs: 0.6875rem;
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.25rem;
+  --text-2xl: 1.5rem;
+  --text-display: clamp(2.25rem, 1.35rem + 3.6vw, 3.75rem);
+  --text-title: clamp(1.75rem, 1.35rem + 1.7vw, 2.5rem);
+  --text-subtitle: clamp(1rem, 0.94rem + 0.3vw, 1.25rem);
+
+  /* corners: Figma's radius-square-low, radius-square, radius-square-high and radius-circle */
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-xl: 12px;
+  --radius-full: 9999px;
+
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-fold: cubic-bezier(0.4, 0, 0.1, 1); /* starts softly, lands softly */
+
+  /* semantic: dark is the default */
+  --color-background-default: var(--color-gray-950);
+  --color-background-default-deep: #010207; /* a well in the page: the prompt box */
+  --color-background-neutral-strong: var(--color-gray-700);
+  --color-background-neutral: var(--color-gray-800);
+  --color-background-neutral-weak: var(--color-gray-900);
+  --color-background-neutral-weaker: #0a101d;
+  --color-foreground-neutral: var(--color-gray-50);
+  --color-foreground-neutral-weak: var(--color-gray-400);
+  --color-foreground-neutral-weaker: #7d8695; /* gray-500 lifted to pass 4.5:1 on --color-background-default */
+  --color-stroke-neutral-stronger: var(--color-gray-50);
+  --color-stroke-neutral-strong: var(--color-gray-700);
+  --color-stroke-neutral: var(--color-gray-800);
+  --color-stroke-neutral-weak: var(--color-gray-900);
+  --color-foreground-error: var(--color-red-400);
+  --color-background-error: var(--color-red-950);
+  --color-foreground-warning: var(--color-orange-400);
+  --color-background-warning: var(--color-orange-950);
+  --shadow-elevation: 0 22px 48px -10px rgb(0 0 0 / 0.66);
+  --color-code-keyword: var(--color-teal-300);
+  --color-code-string: var(--color-indigo-300);
+  --color-code-function: #93c5fd;
+
+  /* accent: teal everywhere, indigo on Prisma ORM only */
+  --color-accent: var(--color-teal-400);
+  --color-accent-strong: var(--color-teal-300);
+  --color-accent-press: var(--color-teal-500);
+  --color-accent-reverse: var(--color-gray-950);
+  --color-accent-surface: var(--color-teal-950);
+  --color-accent-stroke: var(--color-teal-800);
+  --color-accent-glow: var(--color-teal-200);
+  --color-shine: var(--color-accent); /* light around illustrations */
+}
+
+:root {
+  color-scheme: dark;
+  --line: 1px; /* every stroke on the site, illustrations included */
+  --caret: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 256 256%27%3E%3Cpath fill=%27%239ca3af%27 d=%27M213.7 101.7l-80 80a8 8 0 0 1-11.4 0l-80-80a8 8 0 0 1 11.4-11.4L128 164.7l74.3-74.4a8 8 0 0 1 11.4 11.4Z%27/%3E%3C/svg%3E");
+
+  /* grid */
+  --cols: 4;
+  --gap: 1rem;
+  --gutter: 1rem;
+
+  /* motion: answers to the visitor */
+  --duration-fast: 120ms;
+  --duration-base: 200ms;
+  --duration-slow: 300ms;
+  --ease-base: ease;
+  --fold: 380ms; /* height of an accordion: slow enough to follow */
+  --stagger: 40ms;
+  --rise: 24px;
+  --shift: 8px;
+  /* motion: plays while the visitor reads */
+  --reveal-fade: 300ms;
+  --reveal-rise: 400ms;
+  --illo: 600ms;
+  --illo-draw: 1200ms;
+  --illo-stagger: 90ms;
+  --loop-pulse: 2.8s;
+  --loop-spin: 900ms;
+  --loop-caret: 1.1s;
+  --loop-float: 6s;
+  --loop-marquee: 60s;
+  /* play states, switched by components/effects/page-effects.tsx and the pause button */
+  --intro: running;
+  --loop: running;
+}
+
+[data-product="orm"] {
+  --color-accent: var(--color-indigo-400);
+  --color-accent-strong: var(--color-indigo-300);
+  --color-accent-press: var(--color-indigo-500);
+  --color-accent-surface: var(--color-indigo-950);
+  --color-accent-stroke: var(--color-indigo-800);
+  --color-accent-glow: var(--color-indigo-200);
+  --color-shine: var(--color-accent);
+  --color-code-keyword: var(--color-indigo-300);
+  --color-code-string: var(--color-teal-300);
+}
+
+[data-theme="light"] {
+  color-scheme: light;
+  --color-background-default: #ffffff;
+  --color-background-default-deep: var(--color-gray-50);
+  --color-background-neutral-strong: var(--color-gray-200);
+  --color-background-neutral: var(--color-gray-100);
+  --color-background-neutral-weak: var(--color-gray-50);
+  --color-background-neutral-weaker: #fcfdfd;
+  --color-foreground-neutral: var(--color-gray-900);
+  --color-foreground-neutral-weak: var(--color-gray-600);
+  --color-foreground-neutral-weaker: var(--color-gray-500);
+  --color-stroke-neutral-stronger: var(--color-gray-900);
+  --color-stroke-neutral-strong: var(--color-gray-300);
+  --color-stroke-neutral: var(--color-gray-200);
+  --color-stroke-neutral-weak: var(--color-gray-100);
+  --color-foreground-error: var(--color-red-600);
+  --color-background-error: #fef2f2;
+  --color-foreground-warning: #c2410c;
+  --color-background-warning: #fff7ed;
+  --shadow-elevation: 0 22px 48px -10px rgb(16 24 40 / 0.18);
+  --color-code-keyword: var(--color-teal-700);
+  --color-code-string: var(--color-indigo-700);
+  --color-code-function: #2563eb;
+  --color-accent: var(--color-teal-700);
+  --color-accent-strong: var(--color-teal-800);
+  --color-accent-press: var(--color-teal-900);
+  --color-accent-reverse: #ffffff;
+  --color-accent-surface: var(--color-teal-50);
+  --color-accent-stroke: var(--color-teal-200);
+  --color-accent-glow: var(--color-teal-300);
+  --color-shine: var(--color-teal-400);
+}
+
+[data-theme="light"][data-product="orm"] {
+  --color-accent: var(--color-indigo-600);
+  --color-accent-strong: var(--color-indigo-700);
+  --color-accent-press: var(--color-indigo-800);
+  --color-accent-surface: var(--color-indigo-50);
+  --color-accent-stroke: var(--color-indigo-200);
+  --color-accent-glow: var(--color-indigo-300);
+  --color-shine: var(--color-indigo-400);
+  --color-code-keyword: var(--color-indigo-700);
+  --color-code-string: var(--color-teal-700);
+}
+
+@media (width >= theme(--breakpoint-md)) {
+  :root { --cols: 8; --gap: 1.5rem; --gutter: 2rem; }
+}
+
+@media (width >= theme(--breakpoint-lg)) {
+  :root { --cols: 12; }
+}

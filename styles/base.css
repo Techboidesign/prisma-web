@@ -1,0 +1,35 @@
+html { font-synthesis: none; scroll-padding-top: --spacing(24); background-color: var(--color-background-default); }
+::selection { background-color: var(--color-accent); color: var(--color-accent-reverse); }
+
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+  background-color: var(--color-background-default);
+  color: var(--color-foreground-neutral);
+  font-family: var(--font-sans);
+  overflow-x: clip; /* glows may bleed past the edge, the page never scrolls sideways */
+}
+
+main { flex: 1; }
+a { color: inherit; text-decoration: none; }
+ul, ol { padding: 0; list-style: none; }
+code, kbd, pre { font-family: var(--font-mono); }
+strong { font-weight: 600; }
+a, button, summary, select, label[for] { cursor: pointer; }
+:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 3px; border-radius: var(--radius-sm); }
+
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+
+  @view-transition { navigation: auto; }
+  ::view-transition-old(root) { animation: fade-out var(--duration-fast) var(--ease-base) both; }
+  ::view-transition-new(root) { animation: fade-in var(--duration-base) var(--ease-base) both; }
+  .site-header { view-transition-name: site-header; } /* the header stays put between pages */
+  ::view-transition-group(site-header), ::view-transition-new(site-header) { animation: none; }
+  ::view-transition-old(site-header) { display: none; }
+}
+
+@keyframes fade-in { from { opacity: 0; } }
+@keyframes fade-out { to { opacity: 0; } }
+@keyframes rise-in { from { opacity: 0; translate: 0 var(--rise); } }
