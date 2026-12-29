@@ -245,6 +245,7 @@
   & .card__shot { display: block; height: --spacing(60); margin-block-start: --spacing(4); margin-inline-end: --spacing(-6); }
   & .card__shot .frame { height: calc(100% + 1px); border-inline-end: 0; background-color: var(--color-background-default-deep); }
   & .card__shot .studio { min-width: --spacing(104); } /* cut off by the frame instead of squeezed */
+  & .card__shot .studio__row { column-gap: --spacing(2); }
 
   & .home-voices .eyebrow { display: inline; font-family: var(--font-display); font-size: 1em; font-weight: var(--w); letter-spacing: var(--track); line-height: var(--lead-title); }
   & .home-voices .person__company { color: inherit; }
