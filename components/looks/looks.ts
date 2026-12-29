@@ -11,6 +11,12 @@ export const LOOKS = [
     colours: ["#070b22", "#2dd4bf", "#ffffff"],
   },
   { id: "dots", name: "Dot matrix", note: "Clean type, LED pixels", colours: ["#111315", "#2dd4bf", "#dfe3e1"] },
+  {
+    id: "grain",
+    name: "Grain",
+    note: "Left and right, print textures",
+    colours: ["#050a0c", "#dcebe5", "#2dd4bf"],
+  },
   { id: "velvet", name: "Velvet", note: "Current colours, wide type", colours: ["#030712", "#2dd4bf", "#f9fafb"] },
 ] as const;
 export type Look = (typeof LOOKS)[number]["id"];

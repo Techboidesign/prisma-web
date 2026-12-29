@@ -17,9 +17,9 @@ A working prototype of the Prisma website, rebuilt from its Figma designs with *
 
 The homepage is also a test ground for its next look. Switch between the styles with the floating panel, or open one directly:
 
-| [Blueprint](https://prisma-web-prototype.netlify.app/?look=blueprint) | [Dot matrix](https://prisma-web-prototype.netlify.app/?look=dots) | [Velvet](https://prisma-web-prototype.netlify.app/?look=velvet) |
-| --- | --- | --- |
-| ![Technical drawing on deep blue](docs/images/blueprint.jpg) | ![The prism as a wall of LED pixels](docs/images/dot-matrix.jpg) | ![Wide typography in the current colours](docs/images/velvet.jpg) |
+| [Blueprint](https://prisma-web-prototype.netlify.app/?look=blueprint) | [Dot matrix](https://prisma-web-prototype.netlify.app/?look=dots) | [Grain](https://prisma-web-prototype.netlify.app/?look=grain) | [Velvet](https://prisma-web-prototype.netlify.app/?look=velvet) |
+| --- | --- | --- | --- |
+| ![Technical drawing on deep blue](docs/images/blueprint.jpg) | ![The prism as a wall of LED pixels](docs/images/dot-matrix.jpg) | ![Left-aligned type and the prism as fine printed lines](docs/images/grain.jpg) | ![Wide typography in the current colours](docs/images/velvet.jpg) |
 
 Blueprint has its own settings for the background colour, the brightness and the paper.
 

@@ -16,7 +16,7 @@ const root = block(/\n:root \{([\s\S]*?)\n\}/);
 
 /** Every token as dark, the default, sees it. */
 export const dark: Tokens = { ...theme, ...root };
-export const light: Tokens = { ...dark, ...block(/\n\[data-theme="light"\] \{([\s\S]*?)\n\}/) };
+export const light: Tokens = { ...dark, ...block(/\n\[data-theme="light"\][^{\n]*\{([\s\S]*?)\n\}/) };
 
 /** The value of a colour token, with var() followed to the primitive. */
 export function colour(token: string, tokens: Tokens): string {
