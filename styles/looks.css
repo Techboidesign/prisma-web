@@ -220,7 +220,7 @@
   & .home-steps::before { content: ""; position: absolute; inset: 0; z-index: -1; background-color: var(--color-accent); mask: var(--noise), radial-gradient(60% 70% at 100% 0, rgb(0 0 0 / 0.5), transparent); mask-composite: intersect; pointer-events: none; }
   /* A pale band starts with a clean edge and runs out in bars, into the colour of the page below */
   & :is(.home-steps, .home-voices) { padding-block-end: calc(var(--spacing-section) / 2 + var(--fade)); }
-  & :is(.home-steps, .home-voices)::after { content: ""; position: absolute; inset: auto 0 -1px; z-index: -1; height: var(--fade); background-color: var(--color-gray-950); mask: var(--bars) 50% 100% / 6px 100% repeat-x; pointer-events: none; }
+  & :is(.home-steps, .home-voices)::after { content: ""; position: absolute; inset: auto 0 -1px; z-index: -1; height: var(--fade); background-color: var(--color-gray-950); mask: var(--bars) 50% 100% / 6px 100% repeat-x, linear-gradient(#000 0 0) 0 100% / 100% 4px no-repeat; pointer-events: none; }
   & .home-voices .section__head { text-wrap: balance; }
   & .home-steps .title br { display: inline; }
   & .home-steps .cards { row-gap: --spacing(10); }
@@ -255,7 +255,7 @@
   & .closing { grid-template-rows: auto auto auto; justify-items: start; min-height: --spacing(140); text-align: start; overflow: clip; }
   & .closing .field { display: none; }
   & .closing { padding-block-end: calc(var(--spacing-section) / 2 + var(--fade)); }
-  & .closing::before { inset: auto 0 -1px; z-index: -1; height: var(--fade); background: var(--foot); mask: var(--bars) 50% 100% / 6px 100% repeat-x; }
+  & .closing::before { inset: auto 0 -1px; z-index: -1; height: var(--fade); background: var(--foot); mask: var(--bars) 50% 100% / 6px 100% repeat-x, linear-gradient(#000 0 0) 0 100% / 100% 4px no-repeat; }
   & .site-footer { --color-background-default: var(--foot); --color-stroke-neutral: color-mix(in srgb, var(--color-accent) 28%, var(--foot)); --color-foreground-neutral-weak: color-mix(in srgb, var(--color-foreground-neutral) 78%, var(--foot)); --color-foreground-neutral-weaker: color-mix(in srgb, var(--color-foreground-neutral) 68%, var(--foot)); background-color: var(--foot); }
   & .site-footer__social-link { background-color: transparent; }
   & .closing .title { max-width: 12ch; font-size: var(--text-display); line-height: var(--lead-display); }
