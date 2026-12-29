@@ -1,11 +1,13 @@
-import type { ReactNode } from "react";
+import type { CSSProperties, ReactNode } from "react";
 import { cx } from "@/lib/cx";
 import { Icon } from "./icon";
 
+type TicksProps = { items: ReactNode[]; className?: string; style?: CSSProperties };
+
 /** A list with check marks. */
-export function Ticks({ items, className }: { items: ReactNode[]; className?: string }) {
+export function Ticks({ items, className, style }: TicksProps) {
   return (
-    <ul className={cx("ticks", className)}>
+    <ul className={cx("ticks", className)} style={style}>
       {items.map((item, i) => (
         <li className="ticks__item" key={i}>
           <Icon name="check" />

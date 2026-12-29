@@ -40,17 +40,22 @@ export type FeedItemProps = {
   tags: string[];
   foot?: ReactNode;
   lit?: boolean;
+  /** Shown in place of the full date, when a title above already says the year. */
+  dateLabel?: string;
+  /** Words the search also finds, for what is in the foot. */
+  keywords?: string[];
 };
 
 /** The search entry of a FeedItem, for the lists that Feed and FeedSection need. */
-export const itemEntry = ({ date, title, text, tags }: FeedItemProps) => feedEntry(tags, day(date), title, text);
+export const itemEntry = ({ date, dateLabel = day(date), title, text, tags, keywords = [] }: FeedItemProps) =>
+  feedEntry(tags, dateLabel, title, text, ...keywords);
 
 export function FeedItem(props: FeedItemProps) {
-  const { date, title, to, text, tags, foot, lit } = props;
+  const { date, dateLabel = day(date), title, to, text, tags, foot, lit } = props;
   return (
     <Filterable entry={itemEntry(props)} className={cx("feed__item", lit && "feed__item--lit")}>
       <time className="feed__date" dateTime={date}>
-        {day(date)}
+        {dateLabel}
       </time>
       <div className="feed__body">
         <h3 className="heading">

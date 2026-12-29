@@ -4,6 +4,7 @@ import type { NextConfig } from "next";
 const config: NextConfig = {
   output: "export",
   images: { unoptimized: true }, // the pictures are already sized and stored as WebP
+  experimental: { globalNotFound: true }, // app/global-not-found.tsx: there is no single root layout to put a 404 in
 };
 
 export default config;
