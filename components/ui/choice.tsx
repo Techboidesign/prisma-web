@@ -16,4 +16,4 @@ export const Radio = (props: ChoiceProps) => (
 );
 
 /** A switch that works the moment you click it. */
-export const Toggle = (props: ChoiceProps) => <Choice {...props} type="checkbox" role="switch" className="toggle" />;
+export const Switch = (props: ChoiceProps) => <Choice {...props} type="checkbox" role="switch" className="switch" />;

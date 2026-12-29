@@ -8,7 +8,7 @@ export const actions: ComponentGroup = {
       name: "Button",
       demo: "button",
       className: "button",
-      figma: "text-button",
+      figma: "button",
       origin: "eclipse",
       lead: "One primary button per block, for the step you want most people to take. Text stays dark on teal. A button for a page that does not exist yet is faded and can’t be clicked.",
       variants: {
@@ -58,8 +58,8 @@ export const actions: ComponentGroup = {
       origin: "eclipse",
       lead: "Two or three actions that belong together.",
       use: ["Two to four actions on the same object", "Ways to look at the same data"],
-      avoid: ["Actions that have nothing in common", "A choice that must stay visible. Use Switch"],
-      related: ["Icon button", "Switch"],
+      avoid: ["Actions that have nothing in common", "A choice that must stay visible. Use Segmented control"],
+      related: ["Icon button", "Segmented control"],
       preview: { scale: 1.1 },
     },
     {

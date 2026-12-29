@@ -1,14 +1,10 @@
-import { Switch } from "@/components/ui/tabs";
+import { Switch } from "@/components/ui/choice";
 
 export default function SwitchDemo() {
   return (
-    <Switch
-      name="demo-switch"
-      label="Billing"
-      options={[
-        ["m", "Monthly"],
-        ["y", "Yearly"],
-      ]}
-    />
+    <>
+      <Switch defaultChecked>Pause when idle</Switch>
+      <Switch>Public access</Switch>
+    </>
   );
 }

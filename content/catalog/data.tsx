@@ -8,7 +8,7 @@ export const data: ComponentGroup = {
       name: "Accordion",
       demo: "accordion",
       className: "accordion",
-      figma: "accordian",
+      figma: "accordion",
       origin: "eclipse",
       lead: "Questions and answers. Native details elements with one name, so one is open at a time.",
       use: ["Questions and answers", "Details only some readers need"],

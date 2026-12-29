@@ -7,7 +7,7 @@ import { Button } from "@/components/ui/button";
 import { Icon } from "@/components/ui/icon";
 import { Closing, Section } from "@/components/ui/section";
 import { SiteLink } from "@/components/ui/site-link";
-import { Switch } from "@/components/ui/tabs";
+import { SegmentedControl } from "@/components/ui/tabs";
 import { vars } from "@/lib/cx";
 import { APPS } from "@/lib/pricing";
 import { Calculator } from "./_components/calculator";
@@ -89,11 +89,11 @@ export default function Pricing() {
       >
         <Calculator
           appSwitch={
-            <Switch
+            <SegmentedControl
               name="calc-app"
               options={Object.entries(APPS).map(([kind, { label }]) => [kind, label])}
               label="What are you building?"
-              className="switch--fill"
+              className="segmented-control--fill"
             />
           }
         />

@@ -81,7 +81,7 @@ export const feedback: ComponentGroup = {
       lead: "Details or settings next to the page. From the side on a desktop, from the bottom on a phone.",
       use: ["Settings while the page stays visible", "Filters on a phone"],
       avoid: ["A yes or no question. Use Dialog"],
-      related: ["Dialog", "Toggle"],
+      related: ["Dialog", "Switch"],
       preview: {
         scale: 0.72,
         width: 22,
@@ -92,7 +92,7 @@ export const feedback: ComponentGroup = {
       name: "Empty state",
       demo: "empty-state",
       className: "empty",
-      figma: "empty",
+      figma: "empty-state",
       origin: "eclipse",
       lead: "A list with nothing in it yet: what will be here, and how to start.",
       use: ["A new project without data", "A search without results"],
