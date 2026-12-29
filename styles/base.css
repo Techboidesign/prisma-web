@@ -1,13 +1,13 @@
-html { font-synthesis: none; scroll-padding-top: 6rem; background-color: var(--bg); }
-::selection { background-color: var(--accent); color: var(--on-accent); }
+html { font-synthesis: none; scroll-padding-top: --spacing(24); background-color: var(--color-background-default); }
+::selection { background-color: var(--color-accent); color: var(--color-accent-reverse); }
 
 body {
   display: flex;
   flex-direction: column;
   min-height: 100dvh;
-  background-color: var(--bg);
-  color: var(--fg);
-  font-family: var(--font-body);
+  background-color: var(--color-background-default);
+  color: var(--color-foreground-neutral);
+  font-family: var(--font-sans);
   overflow-x: clip; /* glows may bleed past the edge, the page never scrolls sideways */
 }
 
@@ -17,14 +17,14 @@ ul, ol { padding: 0; list-style: none; }
 code, kbd, pre { font-family: var(--font-mono); }
 strong { font-weight: 600; }
 a, button, summary, select, label[for] { cursor: pointer; }
-:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: var(--radius-low); }
+:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 3px; border-radius: var(--radius-sm); }
 
 @media (prefers-reduced-motion: no-preference) {
   html { scroll-behavior: smooth; }
 
   @view-transition { navigation: auto; }
-  ::view-transition-old(root) { animation: fade-out var(--dur-fast) var(--curve) both; }
-  ::view-transition-new(root) { animation: fade-in var(--dur) var(--curve) both; }
+  ::view-transition-old(root) { animation: fade-out var(--duration-fast) var(--ease-base) both; }
+  ::view-transition-new(root) { animation: fade-in var(--duration-base) var(--ease-base) both; }
   .site-header { view-transition-name: site-header; } /* the header stays put between pages */
   ::view-transition-group(site-header), ::view-transition-new(site-header) { animation: none; }
   ::view-transition-old(site-header) { display: none; }

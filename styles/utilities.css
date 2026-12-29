@@ -8,7 +8,7 @@
   .reveal.is-waiting.is-in {
     opacity: 1;
     translate: 0 0;
-    transition: opacity var(--reveal-fade) var(--curve) var(--delay, 0ms), translate var(--reveal-rise) var(--curve-out) var(--delay, 0ms);
+    transition: opacity var(--reveal-fade) var(--ease-base) var(--delay, 0ms), translate var(--reveal-rise) var(--ease-out) var(--delay, 0ms);
   }
 }
 
