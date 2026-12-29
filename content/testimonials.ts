@@ -10,7 +10,7 @@ export const homeTestimonials: Testimonial[] = [
     photo: "yuval",
   },
   {
-    text: "I like how the Prisma docs made it easy to jump straight into using it without needing to do a huge amount of reading, and I instantly felt the benefits.",
+    text: "I like how the Prisma docs made it easy to jump straight into using it without needing to do a huge amount of reading, and I instantly felt the\u00a0benefits.",
     name: "Daniel Cranney",
     role: "Developer Advocate",
     company: "WeAreDevelopers",
@@ -45,7 +45,7 @@ export const homeTestimonials: Testimonial[] = [
     photo: "niko",
   },
   {
-    text: "Entire SaaS businesses have been built on top of the Prisma ecosystem, including OSS ones like Dub.co. Have been loving the recent performance improvements as well.",
+    text: "Entire SaaS businesses have been built on top of the Prisma ecosystem, including OSS ones like Dub.co. Have been loving the recent performance improvements as\u00a0well.",
     name: "Steven Tey",
     role: "Founder",
     company: "Dub.co",
@@ -97,7 +97,7 @@ export const ormTestimonials: Testimonial[] = [
     photo: "jonathan-w",
   },
   {
-    text: "Entire SaaS businesses have been built on top of the Prisma ecosystem, including OSS ones like Dub.co. Have been loving the recent performance improvements as well.",
+    text: "Entire SaaS businesses have been built on top of the Prisma ecosystem, including OSS ones like Dub.co. Have been loving the recent performance improvements as\u00a0well.",
     name: "Steven Tey",
     role: "Founder",
     company: "Dub.co",
@@ -125,7 +125,7 @@ export const ormTestimonials: Testimonial[] = [
     photo: "yuval",
   },
   {
-    text: "I like how the Prisma docs made it easy to jump straight into using it without needing to do a huge amount of reading, and I instantly felt the benefits.",
+    text: "I like how the Prisma docs made it easy to jump straight into using it without needing to do a huge amount of reading, and I instantly felt the\u00a0benefits.",
     name: "Daniel Cranney",
     role: "Developer Advocate",
     company: "WeAreDevelopers",

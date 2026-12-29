@@ -1,6 +1,6 @@
 import { Icon } from "@/components/ui/icon";
 import { Tabs } from "@/components/ui/tabs";
-import { Sheet, type Column, type Edit } from "./sheet";
+import { Sheet, type Column, type Edit } from "@/components/sections/sheet";
 import { ORGANIZATIONS, PROJECTS, TEAM } from "./tables";
 
 type Table = {

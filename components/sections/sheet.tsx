@@ -8,7 +8,13 @@ export type Column = [name: string, type: string, width: string];
 /** The cell that is open for editing, and what has been typed into it. */
 export type Edit = { row: number; column: number; value: string };
 
-type SheetProps = { columns: Column[]; rows: string[][]; edit?: Edit };
+type SheetProps = {
+  columns: Column[];
+  rows: string[][];
+  edit?: Edit;
+  /** Rows that are there at once, not one after the other. */
+  still?: boolean;
+};
 
 /** A value that starts with > is a link to other rows. */
 function Cell({ value }: { value: string }) {
@@ -43,7 +49,7 @@ const EditingCell = ({ value, typed }: { value: string; typed: string }) => (
   </span>
 );
 
-export function Sheet({ columns, rows, edit }: SheetProps) {
+export function Sheet({ columns, rows, edit, still }: SheetProps) {
   return (
     <div className="sheet" style={vars({ cols: columns.map(([, , width]) => width).join(" ") })}>
       <div className="sheet__row sheet__row--head">
@@ -54,7 +60,7 @@ export function Sheet({ columns, rows, edit }: SheetProps) {
         ))}
       </div>
       {rows.map((cells, row) => (
-        <div className="sheet__row row-in" style={vars({ i: row })} key={row}>
+        <div className={cx("sheet__row", !still && "row-in")} style={still ? undefined : vars({ i: row })} key={row}>
           {cells.map((value, column) =>
             edit?.row === row && edit.column === column ? (
               <EditingCell value={value} typed={edit.value} key={column} />

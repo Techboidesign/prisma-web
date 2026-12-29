@@ -52,17 +52,33 @@ export function Split({ title, text, children, eyebrow, more, flip, id, classNam
   );
 }
 
-/** A band with one message and one button. */
-export function CallToAction({ title, text, children }: { title: ReactNode; text: ReactNode; children: ReactNode }) {
+type CtaProps = { title: ReactNode; text: ReactNode; children: ReactNode };
+
+/** A floating box with one line of pitch and one button. */
+export function CtaBox({
+  title,
+  text,
+  children,
+  level = 3,
+  className,
+}: CtaProps & { level?: 2 | 3; className?: string }) {
+  const Heading = `h${level}` as const;
+  return (
+    <div className={cx("cta", className)}>
+      <div className="cta__copy">
+        <Heading className="heading heading--lg">{title}</Heading>
+        <p className="copy">{text}</p>
+      </div>
+      {children}
+    </div>
+  );
+}
+
+/** The box as a band of its own between two sections. */
+export function CallToAction(props: CtaProps) {
   return (
     <section className="section section--tight">
-      <div className="cta reveal">
-        <div className="cta__copy">
-          <h2 className="heading heading--lg">{title}</h2>
-          <p className="copy">{text}</p>
-        </div>
-        {children}
-      </div>
+      <CtaBox {...props} level={2} className="reveal" />
     </section>
   );
 }

@@ -4,7 +4,7 @@ import { highlight } from "@/components/ui/code-block";
 import { Icon } from "@/components/ui/icon";
 import { cx, vars } from "@/lib/cx";
 import { SchemaCanvas } from "./schema-canvas";
-import { Sheet } from "./sheet";
+import { Sheet } from "@/components/sections/sheet";
 import { ORGANIZATIONS } from "./tables";
 
 // Pictures for the features of Studio

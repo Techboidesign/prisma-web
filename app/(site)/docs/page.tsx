@@ -1,13 +1,10 @@
 import type { Metadata } from "next";
-import { Callout, DocHeading, DocSteps, DocText } from "@/components/docs/doc-content";
+import { Callout, DocCards, DocHeading, DocSteps, DocText, type DocCardData } from "@/components/docs/doc-content";
 import { DocsLayout, type TocEntry } from "@/components/docs/docs-layout";
 import { Shell } from "@/components/docs/shell";
 import { Accordion } from "@/components/ui/accordion";
 import { Button, ButtonRow } from "@/components/ui/button";
 import { CodeBlock } from "@/components/ui/code-block";
-import { IconTile } from "@/components/ui/icon";
-import { SiteLink } from "@/components/ui/site-link";
-import type { LinkName } from "@/lib/links";
 
 export const metadata: Metadata = {
   title: "Quick start | Prisma docs",
@@ -15,8 +12,6 @@ export const metadata: Metadata = {
 };
 
 // Commands follow prisma.io/docs, TypeScript quickstart, as read on 27 December 2026
-type DocCardData = [to: LinkName, icon: string, title: string, text: string];
-
 const PRODUCTS: DocCardData[] = [
   ["orm", "tree-structure", "Prisma ORM", "Type-safe queries generated from your schema."],
   ["postgres", "database", "Prisma Postgres", "Managed Postgres with pooling included."],
@@ -29,22 +24,6 @@ const MORE: DocCardData[] = [
   ["system", "palette", "Design system", "How this site is built."],
   ["support", "lifebuoy", "Support", "Ask the community or the team."],
 ];
-
-function DocCards({ cards }: { cards: DocCardData[] }) {
-  return (
-    <div className="doc-cards">
-      {cards.map(([to, icon, title, text]) => (
-        <SiteLink to={to} className="doc-card" key={title}>
-          <IconTile icon={icon} className="icon-tile--sm" />
-          <span className="doc-card__text">
-            <span className="doc-card__title">{title}</span>
-            <span className="small">{text}</span>
-          </span>
-        </SiteLink>
-      ))}
-    </div>
-  );
-}
 
 const SCAFFOLD = {
   npm: "npm create prisma@latest",

@@ -1,6 +1,8 @@
 import type { ReactNode } from "react";
 import { slug } from "@/lib/slug";
-import { Icon } from "../ui/icon";
+import type { LinkTarget } from "@/lib/links";
+import { Icon, IconTile } from "../ui/icon";
+import { SiteLink } from "../ui/site-link";
 
 // The building blocks of an article. Headings get their id from their words, so the contents can link to them
 
@@ -41,5 +43,24 @@ export function DocSteps({ steps }: { steps: { title: string; body: ReactNode }[
         </li>
       ))}
     </ol>
+  );
+}
+
+export type DocCardData = [to: LinkTarget, icon: string, title: string, text: string];
+
+/** The next pages to read, each with one line on what is in it. */
+export function DocCards({ cards }: { cards: DocCardData[] }) {
+  return (
+    <div className="doc-cards">
+      {cards.map(([to, icon, title, text]) => (
+        <SiteLink to={to} className="doc-card" key={title}>
+          <IconTile icon={icon} className="icon-tile--sm" />
+          <span className="doc-card__text">
+            <span className="doc-card__title">{title}</span>
+            <span className="small">{text}</span>
+          </span>
+        </SiteLink>
+      ))}
+    </div>
   );
 }
