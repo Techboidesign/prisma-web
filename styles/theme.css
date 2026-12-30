@@ -128,8 +128,8 @@
   --color-code-string: var(--color-teal-300);
 }
 
-/* Also the pale bands of the Grain style on the homepage (styles/looks.css) */
-[data-theme="light"], [data-look="grain"] :is(.home-steps, .home-voices) {
+/* Also the pale bands of the Grain style (styles/looks.css) */
+[data-theme="light"], [data-look="grain"] .section--pale {
   color-scheme: light;
   --color-background-default: #ffffff;
   --color-background-default-deep: var(--color-gray-50);
@@ -162,7 +162,7 @@
   --color-shine: var(--color-teal-400);
 }
 
-[data-theme="light"][data-product="orm"] {
+[data-theme="light"][data-product="orm"], [data-look="grain"][data-product="orm"] .section--pale {
   --color-accent: var(--color-indigo-600);
   --color-accent-strong: var(--color-indigo-700);
   --color-accent-press: var(--color-indigo-800);

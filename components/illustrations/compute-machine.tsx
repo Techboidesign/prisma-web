@@ -15,9 +15,10 @@ const SOCKET_TOP = BOARD - 9;
 const Q = 28; // how far each part stands from the middle
 const G = 22; // half the width of a part
 
-type LabelProps = { x: number; y: number; to: number; name: string; step: number; note?: string };
+export type LabelProps = { x: number; y: number; to: number; name: string; step: number; note?: string };
 
-function Label({ x, y, to, name, step, note }: LabelProps) {
+/** A name at the end of a line that points at a part. */
+export function Label({ x, y, to, name, step, note }: LabelProps) {
   const left = to < x;
   const textX = to + (left ? -7 : 7);
   return (

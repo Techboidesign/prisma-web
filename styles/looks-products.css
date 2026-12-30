@@ -1,0 +1,150 @@
+/* The visual directions of looks.css on Prisma ORM, Prisma Postgres and Prisma Compute.
+   Same order: what all share, Blueprint, Dot matrix, Grain. Prisma ORM keeps its indigo in each of them. */
+
+/* The header: words left, and on the right the product as a drawing (components/looks/product-art.tsx) */
+[data-look] {
+  & .hero--glow { background: none; }
+  & .hero--glow > :is(.field, .hero__globe), & .stage .field { display: none; }
+  & .hero--glow .hero__body { justify-items: start; text-align: start; }
+  & .hero--glow :is(.button-row, .stats) { justify-content: start; }
+  & .stats { gap: --spacing(6) --spacing(12); }
+  & .stat { justify-items: start; }
+  & .look-art--product { display: block; order: 1; width: 100%; max-width: --spacing(130); margin-block-start: --spacing(10); pointer-events: none; }
+  & .look-art--product .machine { max-width: none; }
+  & :is(.stat__value, .bench__value, .insight__value, .tag-row__label) { font-stretch: var(--stretch, 100%); font-weight: var(--w-heading); letter-spacing: var(--track-heading); }
+  &[data-product="orm"] .hero--glow .display { font-size: clamp(2rem, 1.1rem + 3vw, 3.75rem); }
+  & .timeline .heading { font-size: var(--text-2xl); }
+}
+.machine__code { fill: none; stroke: var(--color-foreground-neutral-weaker); stroke-width: 1px; }
+.machine__code--lit { stroke: var(--color-accent-strong); }
+
+/* Prisma ORM: indigo in place of teal */
+[data-look="blueprint"][data-product="orm"], [data-look="dots"][data-product="orm"] {
+  --color-accent: #a5b4fc; --color-accent-strong: #c7d2fe; --color-accent-press: #818cf8; --color-accent-glow: #e0e7ff; --color-shine: #a5b4fc;
+  --color-code-keyword: #c7d2fe;
+}
+[data-look="dots"][data-product="orm"] {
+  --color-accent: #818cf8; --color-accent-strong: #a5b4fc; --color-accent-surface: #1c1d3d; --color-accent-stroke: #3d3f86; --color-shine: #818cf8;
+  & .icon-tile { background-color: #25264d; }
+}
+
+/* ---------- 1. Blueprint ---------- */
+[data-look="blueprint"] {
+  & :is(.tabs--feature, .cta, .panel, .versus__side, .globe-card, .workloads__item, .frame, .insight, .ts-error) { border-color: var(--color-stroke-neutral-strong); background: var(--color-background-default); box-shadow: none; }
+  & .versus__side--lit { border-color: var(--color-accent); background: var(--color-background-neutral-weak); }
+  & .cta { justify-self: stretch; width: auto; justify-content: space-between; }
+  &[data-product="orm"] .hero--glow .display { font-size: clamp(1.75rem, 1rem + 2.1vw, 2.875rem); }
+  & .section__head--center .eyebrow { text-align: start; }
+  & .step__node { box-shadow: none; }
+  & .look-art--product .machine__name { font-size: 11px; }
+  & .timeline .illo { --color-accent-stroke: oklch(0.62 0.12 var(--h)); --color-accent-surface: var(--color-background-default); }
+  & :is(.timeline, .look-art--product) .base__disc { fill: none; stroke: var(--color-accent); stroke-width: 1px; }
+}
+
+/* ---------- 2. Dot matrix ---------- */
+[data-look="dots"] {
+  /* The drawing in solid shades, on an LED wall: a sheet with round holes lies over it */
+  & .look-art--product { --sheet: radial-gradient(circle, #000 2.1px, transparent 2.7px) 0 0 / 6px 6px; mask: var(--sheet); }
+  & .look-art--product :is(.machine__label, .illo__line, .base__glow, .shine) { display: none; }
+  & .look-art--product :is(.iso__side, .iso__top, .disc, .base__disc) { stroke: none; }
+  & .look-art--product .iso__side { fill: color-mix(in srgb, var(--color-accent) 42%, #060708); }
+  & .look-art--product .iso__top { fill: color-mix(in srgb, var(--color-accent) 78%, #060708); }
+  & .look-art--product .iso__part--dark .iso__top { fill: #2b3135; }
+  & .look-art--product .iso__part--dark .iso__side { fill: #1b1f22; }
+  & .look-art--product .disc path { fill: color-mix(in srgb, var(--color-accent) 45%, #060708); }
+  & .look-art--product .disc ellipse { fill: var(--color-accent); }
+  & .look-art--product .iso__sign { color: #060708; }
+  & .look-art--product .machine__code { stroke-width: 6px; stroke: #98a09f; }
+  & .look-art--product .machine__code--lit { stroke: var(--color-accent); }
+  & :is(.tabs--feature, .cta, .panel, .versus__side) { background: var(--color-background-neutral-weaker); }
+  & .versus__side--lit { background: var(--color-accent-surface); }
+  & :is(.frame, .insight, .ts-error, .globe-card) { background: var(--unlit); }
+  & .cta { justify-self: stretch; width: auto; justify-content: space-between; border-color: transparent; background: var(--unlit); }
+  & .section__head--center { justify-items: start; text-align: start; }
+  /* The line between the steps as a row of pixels */
+  & .timeline::before, & .step::before { width: 3px; margin-inline-start: -1px; mask: linear-gradient(#000 3px, transparent 0) 0 0 / 3px 8px; }
+  & .step__node { box-shadow: none; }
+  & .step:last-child::before { background: var(--color-accent); }
+  & .stat__value { font-family: var(--font-pixel); font-weight: 900; font-variation-settings: "ROND" 0; }
+}
+
+/* ---------- 3. Grain ---------- */
+[data-look="grain"] {
+  /* The product as an engraving in fine rules */
+  & .look-art--product { mask: var(--scan); }
+  & .look-art--product :is(.machine__label, .illo__line, .shine) { display: none; }
+  & .look-art--product :is(.iso__side, .iso__top, .disc, .base__disc) { stroke: none; }
+  & .look-art--product :is(.iso__side, .disc path) { fill: color-mix(in srgb, var(--color-accent) 48%, var(--color-background-default)); }
+  & .look-art--product :is(.iso__top, .disc ellipse) { fill: var(--color-accent); }
+  & .look-art--product .iso__part--dark .iso__top { fill: color-mix(in srgb, var(--color-accent) 30%, var(--color-background-default)); }
+  & .look-art--product .iso__part--dark .iso__side { fill: color-mix(in srgb, var(--color-accent) 16%, var(--color-background-default)); }
+  & .look-art--product .iso__sign { color: var(--color-background-default); }
+  & .look-art--product .machine__code { stroke-width: 3px; }
+  & .hero--glow .display br { display: inline; }
+
+  /* The topic of a section stands in for its eyebrow. In a split it sits over the title */
+  & .section__head[data-topic] .eyebrow { display: none; }
+  & .split .eyebrow, & .hero--glow .eyebrow { padding-inline: 0.5em; background-color: var(--color-accent); color: var(--color-accent-reverse); font-family: var(--font-mono); font-size: var(--text-xs); letter-spacing: 0.04em; line-height: 1.7; text-transform: uppercase; }
+  & .hero--glow .eyebrow svg { display: none; }
+  & .section__head:not(:has(.copy)) { text-wrap: balance; }
+  & .section--quotes .eyebrow { display: inline; font-family: var(--font-display); font-size: 1em; font-weight: var(--w); letter-spacing: var(--track); line-height: var(--lead-title); }
+  & .section--quotes .person__company { color: inherit; }
+
+  /* No boxes: a rule above and below, and a printed surface behind every picture */
+  & .section--pale::before { content: ""; position: absolute; inset: 0; z-index: -1; background-color: var(--color-accent); mask: var(--noise), radial-gradient(60% 70% at 100% 0, rgb(0 0 0 / 0.5), transparent); mask-composite: intersect; pointer-events: none; }
+  & .home-voices::before { content: none; }
+  & .tabs--feature { border-width: 1px 0; background: none; }
+  & .tabs--feature .tabs__list { padding-inline: 0; }
+  & .feature { padding-inline: 0; padding-block-end: 0; }
+  & :is(.feature__art, .step__art) { position: relative; isolation: isolate; align-self: stretch; align-items: center; padding: clamp(--spacing(4), 4vw, --spacing(10)); background: var(--color-background-neutral-weaker); }
+  & :is(.feature__art, .step__art)::before { content: ""; position: absolute; inset: 0; z-index: -1; background-color: var(--color-accent); mask: var(--noise), radial-gradient(75% 85% at 90% 5%, rgb(0 0 0 / 0.6), transparent); mask-composite: intersect; }
+  & :is(.frame, .insight, .ts-error, .globe-card) { background: var(--color-background-default-deep); }
+  & main .card:not(.card--step, .home-tools .card) { border-width: 1px 0 0; border-color: var(--color-stroke-neutral-strong); padding-inline: 0; background: none; box-shadow: none; }
+  & .card__copy { padding-inline: 0; }
+  & .icon-tile { border: 0; background: none; width: auto; justify-content: start; }
+
+  /* Steps: the line makes way for rules, and nothing holds or fades while it is read */
+  & .timeline::before, & .step::before, & .step::after, & .step__node { content: none; display: none; }
+  & .step { padding: 0; border-block-start: 1px solid var(--color-stroke-neutral); }
+  & .step:last-child { border-block-end: 1px solid var(--color-stroke-neutral); }
+  & .step__stick { position: static; min-height: 0; grid-template-columns: minmax(0, 1fr); padding-block: --spacing(8); }
+  & .step__art { grid-column: 1; display: grid; grid-template-columns: minmax(0, 1fr); }
+  & :is(.step__text, .step__art) { animation: none; }
+  & .step__text { align-content: center; }
+
+  /* The call in the middle of a page is a band of its own, edge to edge */
+  & .section--tight { position: relative; isolation: isolate; padding-block: --spacing(20); background-color: var(--color-background-neutral-weaker); }
+  & .section--tight::before { content: ""; position: absolute; inset: 0; z-index: -1; background-color: var(--color-accent); mask: var(--scan), linear-gradient(to top left, rgb(0 0 0 / 0.5), transparent 55%); mask-composite: intersect; }
+  & .cta { justify-self: stretch; justify-content: space-between; width: auto; padding: 0; border: 0; background: none; box-shadow: none; }
+  & .cta__copy { max-width: --spacing(150); }
+  & .cta .heading { font-size: var(--text-title); font-weight: var(--w); letter-spacing: var(--track); line-height: var(--lead-title); }
+
+  & .versus__side { background: var(--hatch); }
+  & .versus__side--lit { background: var(--color-accent-surface); }
+  & .versus__chip { background-color: var(--color-background-default); }
+  & .stage .section__head .button { display: flex; width: fit-content; margin-block-start: --spacing(6); }
+  & .stage__screen { grid-column: 1 / -1; }
+}
+/* The green tints of the pale bands and the footer, in indigo */
+[data-look="grain"][data-product="orm"] {
+  --foot: #26225f;
+  & .section--pale { --color-background-default: #e6e6f5; --color-background-default-deep: #f3f3fa; --color-background-neutral-weaker: #dadaf0; --color-background-neutral-weak: #dadaf0; --color-background-neutral: #cdcde8; --color-background-neutral-strong: #bbbbdd; --color-stroke-neutral: #bdbddd; --color-stroke-neutral-strong: #9d9dc8; --color-foreground-neutral: #0c0c1f; --color-foreground-neutral-weak: #43435f; --color-foreground-neutral-weaker: #585878; --color-accent-surface: #d0d0f5; --color-accent-stroke: #a0a0de; }
+}
+[data-look="grain"][data-product="orm"][data-theme="light"] { --foot: #d9d9f3; }
+
+@media (width >= theme(--breakpoint-lg)) {
+  [data-look] {
+    & .hero--glow .hero__body { grid-area: 1 / 1 / auto / span 7; align-content: center; }
+    & .look-art--product { grid-area: 1 / 8 / auto / -1; align-self: center; width: 118%; max-width: none; margin-block-start: 0; }
+    & .hero--glow { align-items: center; }
+  }
+  [data-look="blueprint"] .look-art--product { width: 112%; }
+  [data-look="dots"] .stage .section__head, [data-look="blueprint"] .stage .section__head { margin-inline-start: calc((100% + var(--gap)) / 12); }
+  [data-look="grain"] {
+    & .step__stick { grid-template-columns: 5fr 7fr; column-gap: --spacing(16); }
+    & .step__art { grid-column: 2; min-height: --spacing(100); }
+    & .step:nth-child(even) .step__art { grid-column: 1; grid-row: 1; }
+    & .step:nth-child(even) .step__stick { grid-template-columns: 7fr 5fr; }
+    & .feature { padding-block: --spacing(8); }
+  }
+}

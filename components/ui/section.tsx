@@ -10,7 +10,7 @@ type SectionProps = {
   /** Title and text above the content. */
   head?: ReactNode;
   center?: boolean;
-  /** A word or two on what the section is about. Only the Grain style shows it, next to the title. */
+  /** A word or two on what the section is about. Only the Grain style shows it, in place of the eyebrow. */
   topic?: string;
   /** A heading only for screen readers, when nothing visible names the section. */
   label?: string;

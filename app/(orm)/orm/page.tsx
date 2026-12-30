@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import { FieldCanvas } from "@/components/effects/canvas";
 import { DatabaseTree, SchemaCode, StudioTable, TypeErrorDemo } from "@/components/illustrations/product-demos";
+import { LookPanel, LookScript } from "@/components/looks/look-panel";
+import { ProductArt } from "@/components/looks/product-art";
 import { Button, ButtonRow } from "@/components/ui/button";
 import { BrandIcon, Icon, IconTile } from "@/components/ui/icon";
 import { LogoWall } from "@/components/ui/logo-wall";
@@ -51,6 +53,7 @@ function Hero() {
   return (
     <section className="section hero hero--glow">
       <FieldCanvas kind="grid" />
+      <ProductArt product="orm" />
       <div className="hero__body">
         <h1 className="display">Next-generation Node.js and&nbsp;TypeScript&nbsp;ORM</h1>
         <p className="subtitle" style={vars({ i: 1 })}>
@@ -88,6 +91,7 @@ function Hero() {
 export default function Orm() {
   return (
     <>
+      <LookScript />
       <Hero />
       <Split
         eyebrow="Why Prisma ORM"
@@ -129,6 +133,7 @@ export default function Orm() {
         title="Prisma vs other ORMs"
         text="A meaningful comparison of database query latencies across database providers and ORM libraries in the Node.js and TypeScript ecosystem."
         flip
+        className="section--pale"
         more={
           <Button to="benchmarks" icon="arrow-up-right">
             Explore benchmarks
@@ -188,7 +193,11 @@ export default function Orm() {
           Explore Enterprise
         </Button>
       </CallToAction>
-      <Section center head={<h2 className="title">Explore our feature-rich and customizable&nbsp;ORM</h2>}>
+      <Section
+        center
+        topic="Features"
+        head={<h2 className="title">Explore our feature-rich and customizable&nbsp;ORM</h2>}
+      >
         <div className="cards">
           <ShowCard icon="wrench" title="Manage databases" text="Created directly in your IDE">
             <DatabaseTree />
@@ -208,7 +217,7 @@ export default function Orm() {
           </ShowCard>
         </div>
       </Section>
-      <section className="section">
+      <section className="section section--quotes section--pale">
         <header className="section__head section__head--center reveal">
           <h2 className="eyebrow eyebrow--plain">
             Trusted by more than <span className="person__company">500K</span> monthly active developers
@@ -226,6 +235,7 @@ export default function Orm() {
           Read the docs
         </Button>
       </Closing>
+      <LookPanel />
     </>
   );
 }

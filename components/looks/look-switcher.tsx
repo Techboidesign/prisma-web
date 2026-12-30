@@ -8,7 +8,7 @@ import { TunePanel } from "./tune-panel";
 
 type Icons = { previous: ReactNode; next: ReactNode; adjust: ReactNode };
 
-/** The floating panel that switches the homepage between looks. Leaving the page takes the look off again. */
+/** The floating panel that switches the page between looks. Leaving the page takes the look off again. */
 export function LookSwitcher({ icons }: { icons: Icons }) {
   const [look, setLook] = useState<Look>("current");
   const [tune, setTune] = useState<Tune>({});
@@ -84,7 +84,7 @@ export function LookSwitcher({ icons }: { icons: Icons }) {
       <TunePanel tune={tune} onChange={adjust} />
       <div className="looks-list" id="looks" popover="auto">
         <fieldset>
-          <legend className="looks-list__title">Pick a style for the homepage</legend>
+          <legend className="looks-list__title">Pick a style</legend>
           {LOOKS.map(({ id, name, note, colours: [paper, accent, ink] }) => (
             <label className="looks-list__item" htmlFor={`look-${id}`} key={id}>
               <input
