@@ -292,7 +292,7 @@ export function mountField(canvas: HTMLCanvasElement, signal: AbortSignal) {
     tint();
     update();
   });
-  theme.observe(document.documentElement, { attributeFilter: ["data-theme"] });
+  theme.observe(document.documentElement, { attributeFilter: ["data-theme", "data-look"] });
   const size = new ResizeObserver(resize);
   size.observe(canvas);
   const visibility = new IntersectionObserver(([e]) => {

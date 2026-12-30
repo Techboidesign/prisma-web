@@ -63,7 +63,7 @@ const ToolRow = ({ tools, speed }: { tools: Tool[]; speed: number }) => (
 
 export function StackFit() {
   return (
-    <Section center head={<h2 className="title">Postgres that fits your stack</h2>}>
+    <Section center topic="Your stack" head={<h2 className="title">Postgres that fits your stack</h2>}>
       <div className="cards">
         <RollCard title="Any framework, any deployment." className="card--wide" logos={<LogoWall />}>
           Connection pooling and edge compatibility handled automatically via regular connection strings, no special

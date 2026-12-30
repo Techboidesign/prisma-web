@@ -1,4 +1,4 @@
-/* Four visual directions for the homepage, switched by the floating panel (components/looks). They only apply on the homepage.
+/* Three visual directions, switched by the floating panel (components/looks). They apply on the homepage, Prisma ORM, Prisma Postgres and Prisma Compute.
    Each block sets the tokens first and then changes what makes it different. Without data-look the page is the current design.
    The display font also sets the menu, buttons, tags and links, and --font-sans the secondary text, so a direction speaks with one voice.
    All fonts are open source (SIL Open Font License) and only load when their direction is shown. */
@@ -6,7 +6,6 @@
 @font-face { font-family: "Geist"; src: url("/fonts/looks/geist-latin-wght-normal.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
 @font-face { font-family: "Geist Mono"; src: url("/fonts/looks/geist-mono-latin-wght-normal.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
 @font-face { font-family: "Doto"; src: url("/fonts/looks/doto-latin-full-normal.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
-@font-face { font-family: "Syne"; src: url("/fonts/looks/syne-latin-wght-normal.woff2") format("woff2"); font-weight: 400 800; font-display: swap; }
 
 /* The panel. It keeps its own colours, so it never takes part in what it compares */
 .looks { position: fixed; inset: auto auto max(--spacing(4), env(safe-area-inset-bottom)) 50%; z-index: 30; display: flex; align-items: center; gap: 2px; padding: 4px; translate: -50% 0; border-radius: var(--radius-full); background-color: #17171a; color: #fff; box-shadow: 0 0 0 1px rgb(255 255 255 / 0.16), 0 12px 32px -8px rgb(0 0 0 / 0.5); font: 500 0.875rem/1.2 "Inter", system-ui, sans-serif; view-transition-name: looks; }
@@ -29,7 +28,6 @@
 .looks-list__name--blueprint { font: 500 0.9375rem/1.4 "Martian Mono"; }
 .looks-list__name--dots { font: 900 1.1875rem/1.2 "Doto"; }
 .looks-list__name--grain { font-weight: 450; letter-spacing: -0.02em; font-family: "Mona Sans"; }
-.looks-list__name--velvet { font-family: "Syne"; font-weight: 800; }
 @media (hover: hover) and (pointer: fine) {
   .looks__step:hover, .looks__open:hover, .looks-list__item:hover { background-color: #2c2c31; }
 }
@@ -50,7 +48,7 @@
 .looks-tune__input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: pointer; }
 .looks-tune__range { display: block; width: 100%; height: --spacing(6); margin: 0; accent-color: #2dd4bf; cursor: pointer; }
 
-/* The drawing in the header that only Blueprint has, and the small screenshots that only Grain has */
+/* The drawings in the headers, and the small screenshots that only Grain has */
 .look-art, .card__shot { display: none; }
 /* The current design borrows the scan bars of Grain for the prism in its header */
 :root:not([data-look]) .hero--home .field--prism { mask-image: linear-gradient(#000 50%, transparent 62%), repeating-linear-gradient(90deg, #000 0 2px, transparent 2px 4px); mask-composite: intersect; }
@@ -81,7 +79,7 @@
   --color-background-neutral-strong: oklch(calc(var(--l) + 0.17) 0.09 var(--h));
   --color-foreground-neutral: #fff; --color-foreground-neutral-weak: oklch(0.83 0.045 var(--h)); --color-foreground-neutral-weaker: oklch(0.77 0.055 var(--h));
   --color-stroke-neutral-stronger: #fff; --color-stroke-neutral-strong: oklch(calc(var(--l) + 0.3) 0.1 var(--h)); --color-stroke-neutral: oklch(calc(var(--l) + 0.17) 0.085 var(--h)); --color-stroke-neutral-weak: oklch(calc(var(--l) + 0.1) 0.07 var(--h));
-  --color-accent: #2dd4bf; --color-accent-strong: #5eead4; --color-accent-press: #14b8a6; --color-accent-reverse: oklch(0.17 0.06 var(--h)); --color-accent-surface: color-mix(in oklab, #2dd4bf 12%, var(--color-background-default)); --color-accent-stroke: color-mix(in oklab, #2dd4bf 40%, var(--color-background-default)); --color-accent-glow: #99f6e4; --color-shine: #2dd4bf;
+  --color-accent: #2dd4bf; --color-accent-strong: #5eead4; --color-accent-press: #14b8a6; --color-accent-reverse: oklch(0.17 0.06 var(--h)); --color-accent-surface: color-mix(in oklab, var(--color-accent) 12%, var(--color-background-default)); --color-accent-stroke: color-mix(in oklab, var(--color-accent) 40%, var(--color-background-default)); --color-accent-glow: #99f6e4; --color-shine: var(--color-accent);
   --color-code-keyword: #5eead4; --color-code-string: oklch(0.83 0.08 290); --color-code-function: oklch(0.84 0.08 245);
   --font-display: "Martian Mono", ui-monospace, monospace; --font-sans: "Martian Mono", ui-monospace, monospace; --font-mono: "Martian Mono", ui-monospace, monospace;
   --text-display: clamp(--spacing(7), 0.9rem + 3.2vw, --spacing(12.5)); --text-title: clamp(--spacing(6), 1.1rem + 1.6vw, --spacing(10)); --text-subtitle: --spacing(4); --text-xl: --spacing(4.5); --text-2xl: --spacing(5.5); --text-base: 0.9375rem; --text-sm: 0.8125rem; --text-xs: 0.6875rem;
@@ -143,26 +141,13 @@
   & .stack__light { background-size: --spacing(10) --spacing(56), 3px 100%; mask-image: linear-gradient(#000 3px, rgb(0 0 0 / 0.25) 0); mask-size: 100% 8px; }
   & .closing { position: relative; margin-block: var(--spacing-section); margin-inline: max(var(--gutter), (100% - var(--container-page)) / 2); padding-inline: --spacing(6); padding-block: --spacing(24) --spacing(36); border-radius: var(--radius-xl); background: var(--unlit); overflow: clip; }
   /* A halftone: rows of pixels that grow towards the bottom edge */
-  & .closing::before { inset: auto 0 0; height: 96px; border: 0; mask: none; opacity: 0.55; background: linear-gradient(90deg, #2dd4bf 1px, transparent 0) 0 3px / 8px 1px repeat-x, linear-gradient(90deg, #2dd4bf 1px, transparent 0) 0 11px / 8px 1px repeat-x, linear-gradient(90deg, #2dd4bf 2px, transparent 0) 0 19px / 8px 2px repeat-x, linear-gradient(90deg, #2dd4bf 2px, transparent 0) 0 27px / 8px 2px repeat-x, linear-gradient(90deg, #2dd4bf 3px, transparent 0) 0 34px / 8px 3px repeat-x, linear-gradient(90deg, #2dd4bf 3px, transparent 0) 0 42px / 8px 3px repeat-x, linear-gradient(90deg, #2dd4bf 4px, transparent 0) 0 50px / 8px 4px repeat-x, linear-gradient(90deg, #2dd4bf 5px, transparent 0) 0 57px / 8px 5px repeat-x, linear-gradient(90deg, #2dd4bf 5px, transparent 0) 0 65px / 8px 5px repeat-x, linear-gradient(90deg, #2dd4bf 6px, transparent 0) 0 73px / 8px 6px repeat-x, linear-gradient(90deg, #2dd4bf 7px, transparent 0) 0 80px / 8px 7px repeat-x, linear-gradient(90deg, #2dd4bf 8px, transparent 0) 0 88px / 8px 8px repeat-x; }
+  & .closing::before { inset: auto 0 0; height: 96px; border: 0; mask: none; opacity: 0.55; background: linear-gradient(90deg, var(--color-accent) 1px, transparent 0) 0 3px / 8px 1px repeat-x, linear-gradient(90deg, var(--color-accent) 1px, transparent 0) 0 11px / 8px 1px repeat-x, linear-gradient(90deg, var(--color-accent) 2px, transparent 0) 0 19px / 8px 2px repeat-x, linear-gradient(90deg, var(--color-accent) 2px, transparent 0) 0 27px / 8px 2px repeat-x, linear-gradient(90deg, var(--color-accent) 3px, transparent 0) 0 34px / 8px 3px repeat-x, linear-gradient(90deg, var(--color-accent) 3px, transparent 0) 0 42px / 8px 3px repeat-x, linear-gradient(90deg, var(--color-accent) 4px, transparent 0) 0 50px / 8px 4px repeat-x, linear-gradient(90deg, var(--color-accent) 5px, transparent 0) 0 57px / 8px 5px repeat-x, linear-gradient(90deg, var(--color-accent) 5px, transparent 0) 0 65px / 8px 5px repeat-x, linear-gradient(90deg, var(--color-accent) 6px, transparent 0) 0 73px / 8px 6px repeat-x, linear-gradient(90deg, var(--color-accent) 7px, transparent 0) 0 80px / 8px 7px repeat-x, linear-gradient(90deg, var(--color-accent) 8px, transparent 0) 0 88px / 8px 8px repeat-x; }
 }
 @media (hover: hover) and (pointer: fine) {
   [data-look="dots"] .button:hover { --px: 4px; }
 }
 
-/* ---------- 3. Velvet: the current design, light and dark, in one wide and confident typeface ---------- */
-[data-look="velvet"] {
-  --font-display: "Syne", system-ui, sans-serif; --font-sans: "Syne", system-ui, sans-serif;
-  --text-display: clamp(1.4375rem, 0.35rem + 4.7vw, --spacing(17)); --text-title: clamp(--spacing(5), --spacing(2) + 3.2vw, --spacing(12));
-  --w: 800; --w-heading: 700; --w-ui: 600; --track: -0.035em; --track-heading: -0.015em; --lead-display: 1.05; --lead-title: 1.12;
-  & body { font-weight: 500; font-variant-numeric: lining-nums; }
-}
-/* On white the usual teal looks muddy. This one is cleaner, and the buttons keep the bright teal of the dark theme */
-[data-look="velvet"][data-theme="light"] {
-  --color-accent: #007d74; --color-accent-strong: #00685f; --color-accent-surface: #e3fbf6; --color-accent-stroke: #8ce5d7;
-  & .button--primary { background-color: #2dd4bf; color: #04211d; }
-}
-
-/* ---------- 4. Grain: an editorial page. Quiet type set left and right, on surfaces that feel printed ---------- */
+/* ---------- 3. Grain: an editorial page. Quiet type set left and right, on surfaces that feel printed ---------- */
 /* The textures: noise, the scan bars of the prism, fine rules and hatching. The first two are masks, so any token can colour them */
 [data-look="grain"] {
   --noise: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 5 -2.2'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E");
@@ -209,7 +194,7 @@
   & .duel__code { background-color: var(--color-background-default-deep); }
 
   /* Two pale bands, like paper. Every surface ends in a straight cut. Their colours are the light theme (styles/theme.css) with a green tint */
-  & :is(.home-steps, .home-voices) {
+  & .section--pale {
     --color-background-default: #dfece7; --color-background-default-deep: #eff6f3; --color-background-neutral-weaker: #d3e3dc; --color-background-neutral-weak: #d3e3dc; --color-background-neutral: #c6d9d1; --color-background-neutral-strong: #b5ccc2;
     --color-stroke-neutral: #b3c9c0; --color-stroke-neutral-strong: #93b0a4; --color-foreground-neutral: #07130f; --color-foreground-neutral-weak: #3a4d46; --color-foreground-neutral-weaker: #50645c;
     --color-accent-surface: #c4e4da; --color-accent-stroke: #7fb8a8;

@@ -1,6 +1,6 @@
 import { applyMode } from "@/lib/theme";
 
-// Visual directions for the homepage, to compare in the browser. The words and the page stay the same;
+// Visual directions for the homepage and the first three products. The words and the page stay the same;
 // styles/looks.css changes type, colour, layout and what happens while you scroll.
 export const LOOKS = [
   { id: "current", name: "Current", note: "Mona Sans, teal on black", colours: ["#030712", "#2dd4bf", "#f9fafb"] },
@@ -17,7 +17,6 @@ export const LOOKS = [
     note: "Left and right, print textures",
     colours: ["#050a0c", "#dcebe5", "#2dd4bf"],
   },
-  { id: "velvet", name: "Velvet", note: "Current colours, wide type", colours: ["#030712", "#2dd4bf", "#f9fafb"] },
 ] as const;
 export type Look = (typeof LOOKS)[number]["id"];
 

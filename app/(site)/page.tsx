@@ -111,7 +111,7 @@ function ThreeSteps() {
     </h2>
   );
   return (
-    <Section center className="home-steps" topic="How it works" head={title}>
+    <Section center className="home-steps section--pale" topic="How it works" head={title}>
       <div className="cards">
         <StepCard icon="pencil-simple-line" title="Define" art={<DefineScene />}>
           Write your data model once in <Code>contract.prisma</Code>, or let your agent do it. ORM, migrations and data
@@ -168,7 +168,7 @@ export default function Home() {
           </Card>
         </CardGrid>
       </Section>
-      <section className="section home-voices">
+      <section className="section home-voices section--pale">
         <header className="section__head section__head--center reveal">
           <h2 className="eyebrow eyebrow--plain">
             Trusted by more than&nbsp;<span className="person__company">500K</span> monthly active developers

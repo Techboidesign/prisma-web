@@ -70,13 +70,15 @@ Short written version. The full one is live: [the design system](https://prisma-
 - The MCP page plays a video from Prisma's YouTube channel without sound (id in `app/(site)/mcp/page.tsx`).
 - Phone layouts for Home, About, Careers and Docs were derived, because Figma has none.
 
-## Homepage directions (December 2026)
-Four trial looks for the homepage only: Blueprint, Dot matrix, Grain, Velvet. The floating panel switches them; `/?look=dots` opens one directly.
+## Visual directions (December 2026)
+Three trial looks for the homepage, Prisma ORM, Prisma Postgres and Prisma Compute: Blueprint, Dot matrix, Grain. The floating panel switches them; `/?look=dots` or `/postgres?look=dots` opens one directly.
 - `styles/looks.css`: one block per look, tokens first. Not in a layer, so it wins over the design system. The display font also sets menu, buttons, tags and links.
-- `components/looks/`: the list, the panel, and the script that remembers the choice. Grain and Velvet follow the light and dark theme, the other two are dark only.
+- `components/looks/`: the list, the panel, and the script that remembers the choice. Grain follows the light and dark theme, the other two are dark only.
+- `styles/looks-products.css`: what the looks need on the three product pages. `components/looks/product-art.tsx` has one header drawing per product: Blueprint shows its lines and names, Dot matrix and Grain see it through a mask. Prisma ORM stays indigo in every look.
+- `.section--pale` marks a section that Grain prints on pale paper. The other looks ignore it.
 - Blueprint: `--l` (lightness) and `--h` (hue) set every blue. The settings button in the panel changes them, plus the paper (grid, dots, plain). To fix a choice, write its numbers in the Blueprint block.
 - Dot matrix: Geist for reading, Doto only on "three steps", "500K" and the closing title. The LED prism is the normal prism canvas at an eighth of its size, enlarged without smoothing.
-- Grain sets words left and right on printed textures: noise, scan bars, fine rules and hatching. All are CSS masks and gradients, coloured by tokens. Its two pale bands reuse the light theme.
+- Grain sets words left and right on printed textures: noise, scan bars, fine rules and hatching. All are CSS masks and gradients, coloured by tokens. Its pale bands reuse the light theme.
 - `.mark` highlights words in a title like selected text, in the colours of `::selection`. Once per page at most.
-- To remove a look, delete its block and its entry in `components/looks/`. To remove the panel, take the look components out of `app/(site)/page.tsx`.
+- To remove a look, delete its block and its entry in `components/looks/`. To remove the panel, take `LookScript` and `LookPanel` out of the four pages.
 - Fonts: SIL Open Font License, in `public/fonts/looks/`.

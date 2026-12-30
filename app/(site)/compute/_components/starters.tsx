@@ -31,6 +31,8 @@ export function Starters() {
   return (
     <Section
       id="starters"
+      className="section--pale"
+      topic="Starters"
       head={
         <>
           <p className="eyebrow eyebrow--mono">Starters</p>

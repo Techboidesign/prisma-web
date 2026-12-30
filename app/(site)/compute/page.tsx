@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { GlobeCanvas } from "@/components/effects/canvas";
+import { LookPanel, LookScript } from "@/components/looks/look-panel";
+import { ProductArt } from "@/components/looks/product-art";
 import { Button, ButtonRow } from "@/components/ui/button";
 import { Card, CardGrid } from "@/components/ui/card";
 import { Icon, IconTile } from "@/components/ui/icon";
@@ -79,17 +81,21 @@ const QUESTIONS: Point[] = [
   },
 ];
 
-const head = (label: string, title: string) => (
-  <>
-    <p className="eyebrow eyebrow--mono">{label}</p>
-    <h2 className="title">{title}</h2>
-  </>
-);
+const head = (label: string, title: string) => ({
+  topic: label,
+  head: (
+    <>
+      <p className="eyebrow eyebrow--mono">{label}</p>
+      <h2 className="title">{title}</h2>
+    </>
+  ),
+});
 
 function Hero() {
   return (
     <section className="section hero hero--glow hero--globe">
       <GlobeCanvas className="hero__globe" aria-hidden="true" />
+      <ProductArt product="compute" />
       <div className="hero__body">
         <p className="eyebrow">
           <Icon name="cpu" />
@@ -124,8 +130,9 @@ function Hero() {
 export default function Compute() {
   return (
     <>
+      <LookScript />
       <Hero />
-      <Section head={head("Why Prisma Compute", "Built for the way TypeScript actually runs.")}>
+      <Section {...head("Why Prisma Compute", "Built for the way TypeScript actually runs.")}>
         <CardGrid>
           {REASONS.map(({ icon, title, text }) => (
             <Card icon={icon} title={title} key={title}>
@@ -134,10 +141,10 @@ export default function Compute() {
           ))}
         </CardGrid>
       </Section>
-      <Section head={head("Features", "Everything runs in one place.")}>
+      <Section {...head("Features", "Everything runs in one place.")}>
         <FeatureSteps />
       </Section>
-      <Section head={head("Why use Compute", "Does it work for me?")}>
+      <Section className="section--pale" {...head("Why use Compute", "Does it work for me?")}>
         <div className="cards">
           {QUESTIONS.map(({ icon, title, text }) => (
             <article className="card reveal" key={title}>
@@ -148,11 +155,11 @@ export default function Compute() {
           ))}
         </div>
       </Section>
-      <Section head={head("What makes it unique", "Compute keeps it all together.")}>
+      <Section {...head("What makes it unique", "Compute keeps it all together.")}>
         <Versus />
       </Section>
       <Starters />
-      <Section head={head("Core technical overview", "How it works")}>
+      <Section {...head("Core technical overview", "How it works")}>
         <HowItWorks />
       </Section>
       <Closing
@@ -165,6 +172,7 @@ export default function Compute() {
           Read the docs
         </Button>
       </Closing>
+      <LookPanel />
     </>
   );
 }

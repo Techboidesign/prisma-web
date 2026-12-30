@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { FieldCanvas } from "@/components/effects/canvas";
 import { DatabaseField, DatabaseTrio, Guardian } from "@/components/illustrations/postgres";
+import { LookPanel, LookScript } from "@/components/looks/look-panel";
+import { ProductArt } from "@/components/looks/product-art";
 import { Timeline, type TimelineStep } from "@/components/sections/timeline";
 import { Button, ButtonRow } from "@/components/ui/button";
 import { Card, CardGrid } from "@/components/ui/card";
@@ -83,6 +85,7 @@ function Hero() {
   return (
     <section className="section hero hero--glow">
       <FieldCanvas kind="grid" />
+      <ProductArt product="postgres" />
       <div className="hero__body">
         <p className="eyebrow">
           <Icon name="database" />
@@ -115,7 +118,7 @@ function SeeItInAction() {
   return (
     <section className="section stage">
       <FieldCanvas kind="dots" edges />
-      <header className="section__head section__head--center reveal">
+      <header className="section__head section__head--center reveal" data-topic="Video">
         <h2 className="title">See Postgres in action</h2>
         <p className="copy">See how to get started in just a couple of minutes, with Prisma Postgres.</p>
         <Button to="console">Create your first database</Button>
@@ -130,12 +133,13 @@ function SeeItInAction() {
 export default function Postgres() {
   return (
     <>
+      <LookScript />
       <Hero />
       <Section className="section--flush" label="What you can do with Prisma Postgres">
         <ManageTabs />
       </Section>
       <StackFit />
-      <Section center head={<h2 className="title">Real Postgres. Better experience.</h2>}>
+      <Section center topic="Experience" head={<h2 className="title">Real Postgres. Better experience.</h2>}>
         <Timeline steps={STEPS} />
       </Section>
       <CallToAction
@@ -144,7 +148,12 @@ export default function Postgres() {
       >
         <Button to="pricing">Explore Pricing</Button>
       </CallToAction>
-      <Section center head={<h2 className="title">Made for every kind of app</h2>}>
+      <Section
+        center
+        className="section--pale"
+        topic="Use cases"
+        head={<h2 className="title">Made for every kind of app</h2>}
+      >
         <CardGrid className="cards--four">
           {USES.map(({ icon, title, text }) => (
             <Card icon={icon} title={title} key={title}>
@@ -164,6 +173,7 @@ export default function Postgres() {
           Read the docs
         </Button>
       </Closing>
+      <LookPanel />
     </>
   );
 }

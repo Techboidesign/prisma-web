@@ -3,7 +3,7 @@ import { Icon } from "../ui/icon";
 import { LookSwitcher } from "./look-switcher";
 import { lookScript } from "./looks";
 
-/** Applies the saved look while the page is still being read by the browser. Belongs at the top of the homepage. */
+/** Applies the saved look while the page is still being read by the browser. Belongs at the top of every page with a LookPanel. */
 export const LookScript = () => <script dangerouslySetInnerHTML={{ __html: lookScript }} />;
 
 /** The extra picture that only the Blueprint look shows, in the hero. */
