@@ -1,3 +1,4 @@
+import { vars } from "@/lib/cx";
 import { ComputeMachine, Label } from "../illustrations/compute-machine";
 import { Database, Illustration, Shine } from "../illustrations/database";
 import { createFloor } from "../illustrations/isometric";
@@ -64,12 +65,16 @@ const OrmLayers = () => (
     })}
     <Legs from={CLIENT} to={STORE - 9} />
     <Box x={0} y={0} halfX={62} halfY={62} radius={10} z={CLIENT} height={14} step={6} className="iso__part--core" />
-    <Sign name="brackets-curly" x={24} y={24} z={CLIENT - 14} size={46} />
+    <g className="pop" style={vars({ i: 8 })}>
+      <Sign name="brackets-curly" x={24} y={24} z={CLIENT - 14} size={46} />
+    </g>
     <Legs from={SCHEMA} to={CLIENT - 14} />
     <Box x={0} y={0} halfX={62} halfY={62} radius={10} z={SCHEMA} height={5} step={8} className="iso__part--dark" />
     <Flat x={0} y={0} z={SCHEMA - 5}>
-      <path className="machine__code machine__code--lit" d="M-44 -40H-24M-44 40H-38" />
-      <path className="machine__code" d="M-16 -40H8M-34 -20H-14M-2 -20H16M-34 0H-10M-2 0H30M-34 20H-18M-2 20H12" />
+      <g className="pop" style={vars({ i: 10 })}>
+        <path className="machine__code machine__code--lit" d="M-44 -40H-24M-44 40H-38" />
+        <path className="machine__code" d="M-16 -40H8M-34 -20H-14M-2 -20H16M-34 0H-10M-2 0H30M-34 20H-18M-2 20H12" />
+      </g>
     </Flat>
   </Illustration>
 );
