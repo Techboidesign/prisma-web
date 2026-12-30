@@ -36,11 +36,10 @@ const CLIENT = 172;
 const STORE = 262;
 const FEET = [
   [-52, 52],
-  [52, 52],
   [52, -52],
 ];
 
-/** Dashed lines down from three corners of a sheet, to the one below. */
+/** Dashed lines down from the left and right corner of a sheet, to the one below. */
 const Legs = ({ from, to }: { from: number; to: number }) =>
   FEET.map(([x, y]) => (
     <path className="illo__line illo__line--dash flow" d={`M${at(x, y, from)}v${to - from}`} key={`${x} ${y}`} />
